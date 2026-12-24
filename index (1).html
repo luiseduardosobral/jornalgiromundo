@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giro Mundo 🌎 — Informativo Diário e Arquivo</title>
+  <meta name="description" content="Giro Mundo — Informar bem, em poucos minutos. Principais notícias do Ceará, Brasil e mundo com arquivo de edições anteriores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0E4D7B;
+      --primary-dark: #093556;
+      --secondary: #F5A623;
+      --accent: #E06D3B;
+      --bg: #FFF7EA;
+      --surface: #FFFFFF;
+      --surface-soft: #FFFBF4;
+      --text: #1F2937;
+      --text-muted: #526071;
+      --border: #F1E3CC;
+      --shadow: 0 10px 30px rgba(14, 77, 123, 0.08);
+      --wa: #16A34A;
+      --wa-hover: #15803D;
+      --danger: #DC2626;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --primary: #7CC4FA;
+      --primary-dark: #BAE3FF;
+      --secondary: #FBBF24;
+      --accent: #F28B5B;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-soft: #162032;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 247, 234, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dark header {
+      background: rgba(15, 23, 42, 0.94);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(245, 166, 35, 0.22);
+      color: #9A5B00;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    body.dark .badge {
+      color: #FDE68A;
+      background: rgba(251, 191, 36, 0.18);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.highlight {
+      background: rgba(245, 166, 35, 0.18);
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    /* Archive Bar */
+    .archive-bar {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .archive-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .archive-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-width: 240px;
+      cursor: pointer;
+    }
+
+    .archive-search {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.86rem;
+      min-width: 200px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .past-banner {
+      display: none;
+      margin-top: 12px;
+      background: rgba(224, 109, 59, 0.14);
+      border: 1px solid rgba(224, 109, 59, 0.35);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .past-banner.show {
+      display: flex;
+    }
+
+    /* Search results */
+    .search-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-panel.show {
+      display: block;
+    }
+
+    .search-hit {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      margin-top: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-hit:hover {
+      border-color: var(--secondary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 16px 0 18px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(245, 166, 35, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 170px;
+    }
+
+    .info-pill-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .info-pill-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .quote-box {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--secondary);
+      padding: 14px 18px;
+      border-radius: 0 14px 14px 0;
+      margin: 16px 0 18px;
+    }
+
+    .quote-text {
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .quote-author {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    body.dark .btn-primary { color: #0F172A; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1.5px solid rgba(220, 38, 38, 0.35);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 6px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    body.dark .chip.active { color: #0F172A; }
+
+    /* Content Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .news-item {
+      padding-left: 12px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    .news-item strong { color: var(--primary); }
+
+    .source-tag {
+      font-size: 0.8em;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .simple-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94em;
+    }
+
+    .simple-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .cities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.94em;
+    }
+
+    .uf-badge {
+      display: inline-block;
+      background: rgba(14, 77, 123, 0.12);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    /* Reflection */
+    .reflection-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.14), rgba(224, 109, 59, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .reflection-text {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text);
+      max-width: 680px;
+      margin: 8px auto 6px;
+    }
+
+    /* Archive List at bottom */
+    .archive-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .archive-item {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .archive-item:hover,
+    .archive-item.active {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .archive-item.active {
+      background: rgba(14, 77, 123, 0.08);
+    }
+
+    .archive-item-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .archive-item-preview {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    /* Toast & Modals */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0E4D7B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 { margin-bottom: 8px; }
+    .modal p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    .modal input,
+    .modal textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .modal textarea {
+      min-height: 180px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 0.85rem;
+    }
+
+    .export-box {
+      background: rgba(14, 77, 123, 0.06);
+      border: 1px dashed var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .export-box h4 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand" onclick="selecionarEdicao(0); return false;" aria-label="Giro Mundo">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="#FFF7EA" stroke="#0E4D7B" stroke-width="4.5"/>
+          <path d="M50 14V26M26 24L34 32M74 24L66 32M16 46H26M74 46H84M36 17L40 27M64 17L60 27" stroke="#F5A623" stroke-width="5" stroke-linecap="round"/>
+          <path d="M32 50C32 40.0589 40.0589 32 50 32C59.9411 32 68 40.0589 68 50H32Z" fill="#F5A623"/>
+          <path d="M12 52H88" stroke="#0E4D7B" stroke-width="4"/>
+          <path d="M14 66C26 58 38 60 50 66C62 72 74 70 86 62V72C74 80 62 82 50 76C38 70 26 68 14 76V66Z" fill="#0E4D7B"/>
+          <path d="M18 76C30 70 40 72 52 78C64 84 74 82 82 76C74 88 63 94 50 94C36 94 25 87 18 76Z" fill="#E06D3B"/>
+        </svg>
+        <div>
+          <div class="brand-title">GIRO MUNDO <span class="badge">Diário</span></div>
+          <div class="brand-sub">Informar bem, em poucos minutos</div>
+        </div>
+      </a>
+
+      <div class="controls">
+        <button class="icon-btn highlight" onclick="abrirEditor()" title="Adicionar nova edição e salvar histórico">✍️ Publicar / Arquivo</button>
+        <button class="icon-btn" onclick="ajustarFonte(-0.08)" title="Diminuir letra">A-</button>
+        <button class="icon-btn" onclick="ajustarFonte(0.08)" title="Aumentar letra">A+</button>
+        <button class="icon-btn" onclick="alternarTema()" id="btn-tema" title="Alternar modo claro/escuro">🌙</button>
+        <button class="icon-btn" onclick="abrirConfig()" title="Configurar link do Canal do WhatsApp">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Barra de Arquivo e Busca -->
+    <section class="archive-bar" aria-label="Navegação de edições">
+      <div class="archive-left">
+        <span class="archive-label">📚 Edição:</span>
+        <select id="select-edicao" class="archive-select" onchange="selecionarEdicao(parseInt(this.value, 10))"></select>
+      </div>
+      <input type="search" id="input-busca" class="archive-search" placeholder="🔍 Buscar em todas as edições..." oninput="buscarNoArquivo(this.value)" />
+    </section>
+
+    <div class="past-banner" id="past-banner">
+      <span>📖 Você está lendo uma <strong>edição anterior</strong> do arquivo do Giro Mundo.</span>
+      <button class="btn btn-primary" style="padding: 7px 12px; font-size: 0.8rem;" onclick="selecionarEdicao(0)">Ir para a edição mais recente</button>
+    </div>
+
+    <div class="search-panel" id="search-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--primary); font-size:0.9rem;" id="search-count"></strong>
+        <button class="icon-btn" onclick="limparBusca()">Fechar</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+
+    <!-- Cabeçalho da Edição -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="date-pill" id="el-data">📅 Carregando...</div>
+            <h1 id="el-titulo-edicao">Edição de Hoje</h1>
+            <p class="hero-meta" id="el-meta"></p>
+          </div>
+
+          <div class="info-pills">
+            <div class="info-pill">
+              <div class="info-pill-label">🌦️ Fortaleza - CE</div>
+              <div class="info-pill-value" id="el-clima"></div>
+            </div>
+            <div class="info-pill">
+              <div class="info-pill-label">💰 Câmbio</div>
+              <div class="info-pill-value" id="el-cambio"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-text" id="el-frase-texto"></div>
+          <div class="quote-author" id="el-frase-autor"></div>
+        </div>
+
+        <div class="action-bar">
+          <a id="btn-canal-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            📲 Entrar no Canal do WhatsApp
+          </a>
+          <button class="btn btn-primary" onclick="copiarWhatsApp()">
+            📋 Copiar para WhatsApp
+          </button>
+          <button class="btn btn-outline" onclick="compartilhar()">
+            📤 Compartilhar
+          </button>
+        </div>
+      </div>
+
+      <nav class="filters" aria-label="Filtrar editorias">
+        <button class="chip active" onclick="filtrar('todas', this)">Todas</button>
+        <button class="chip" onclick="filtrar('agenda', this)">🗓️ Agenda</button>
+        <button class="chip" onclick="filtrar('ceara', this)">☀️ Ceará & Nordeste</button>
+        <button class="chip" onclick="filtrar('brasil', this)">🇧🇷 Brasil</button>
+        <button class="chip" onclick="filtrar('economia', this)">💰 Economia</button>
+        <button class="chip" onclick="filtrar('mundo', this)">🌍 Mundo</button>
+        <button class="chip" onclick="filtrar('esportes', this)">⚽ Esportes & Cultura</button>
+        <button class="chip" onclick="filtrar('curiosidades', this)">🧠 Curiosidades</button>
+      </nav>
+    </section>
+
+    <div class="grid">
+      <div class="grid-2">
+        <section class="card" data-categoria="agenda">
+          <h2 class="card-title">🗓️ Hoje é Dia & Memória</h2>
+          <ul class="simple-list" id="el-hoje-dia"></ul>
+          <h3 style="font-size:0.92rem; margin: 14px 0 8px;">📜 Eventos Históricos</h3>
+          <ul class="simple-list" id="el-historicos"></ul>
+        </section>
+
+        <section class="card" data-categoria="agenda">
+          <h2 class="card-title">🎉 Municípios Aniversariantes</h2>
+          <div class="cities-list" id="el-aniversariantes"></div>
+        </section>
+      </div>
+
+      <section class="card" data-categoria="ceara">
+        <h2 class="card-title">☀️ Ceará & Nordeste</h2>
+        <ul class="news-list" id="el-ceara"></ul>
+      </section>
+
+      <section class="card" data-categoria="brasil">
+        <h2 class="card-title">🇧🇷 Brasil & Política</h2>
+        <ul class="news-list" id="el-brasil"></ul>
+      </section>
+
+      <section class="card" data-categoria="economia">
+        <h2 class="card-title">💰 Economia Rápida</h2>
+        <ul class="news-list" id="el-economia"></ul>
+      </section>
+
+      <section class="card" data-categoria="mundo">
+        <h2 class="card-title">🌍 Mundo e Geopolítica</h2>
+        <ul class="news-list" id="el-mundo"></ul>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" data-categoria="esportes">
+          <h2 class="card-title">⚽ Esportes & Cultura</h2>
+          <ul class="news-list" id="el-esportes"></ul>
+        </section>
+
+        <section class="card" data-categoria="curiosidades">
+          <h2 class="card-title">🧠🗣️ Curiosidades</h2>
+          <ul class="news-list" id="el-curiosidades"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="reflection-card">
+      <div style="font-size: 1.4rem;">✨</div>
+      <h2 style="font-size: 1rem; margin-top: 4px;">Reflexão do Dia</h2>
+      <p class="reflection-text" id="el-reflexao"></p>
+    </section>
+
+    <!-- Lista Visual de Edições Salvas -->
+    <section class="archive-section" id="secao-arquivo">
+      <h2 class="card-title">📚 Edições Salvas no Giro Mundo (<span id="total-edicoes">0</span>)</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted);">Clique em qualquer data abaixo para reler a edição completa daquele dia.</p>
+      <div class="archive-grid" id="el-arquivo-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">🌎 GIRO MUNDO — INFORMATIVO DIÁRIO</div>
+      <p>Informar bem, em poucos minutos. Curadoria independente para o seu café da manhã.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Publicar Nova Edição e Salvar Histórico -->
+  <div class="modal-backdrop" id="modal-editor">
+    <div class="modal">
+      <h3>✍️ Publicar Nova Edição no Arquivo</h3>
+      <p>Cole abaixo o bloco <code>window.EDICAO_HOJE = &#123;...&#125;</code> (ou o JSON da edição do dia) gerado no chat. Ela será salva no topo sem apagar as edições passadas.</p>
+      <textarea id="input-nova-edicao" placeholder='Cole aqui o código window.EDICAO_HOJE = Ellipsis ou o JSON da edição de hoje...'></textarea>
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="btn btn-outline" onclick="preencherExemplo()">Inserir modelo de exemplo</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="fecharEditor()">Fechar</button>
+          <button class="btn btn-primary" onclick="adicionarNovaEdicao()">+ Salvar Edição</button>
+        </div>
+      </div>
+
+      <div class="export-box">
+        <h4>🌐 Como tornar visível para TODOS os leitores na internet?</h4>
+        <p style="margin-bottom:10px;">Ao clicar em <strong>Salvar Edição</strong>, ela já fica gravada no seu navegador. Para atualizar o site público (GitHub Pages ou Netlify) com todas as edições passadas preservadas, clique abaixo e substitua o arquivo no seu repositório:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-accent" onclick="baixarIndexAtualizado()">⬇️ Baixar index.html atualizado (tudo em 1 arquivo)</button>
+          <button class="btn btn-outline" onclick="baixarEdicoesJs()">⬇️ Baixar apenas edicoes.js</button>
+        </div>
+      </div>
+
+      <h4 style="margin-top:18px; font-size:0.9rem;">Gerenciar edições salvas</h4>
+      <div class="manage-list" id="manage-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Configuração do Link do WhatsApp -->
+  <div class="modal-backdrop" id="modal-config">
+    <div class="modal" style="max-width:440px;">
+      <h3>⚙️ Link do Canal do WhatsApp</h3>
+      <p>Cole abaixo o link oficial do seu Canal do WhatsApp. Ele será usado no botão principal e no rodapé ao copiar o jornal.</p>
+      <input type="url" id="input-wa-link" placeholder="https://whatsapp.com/channel/..." />
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="fecharConfig()">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarConfig()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Pronto!</div>
+
+  <!-- Arquivo opcional externo edicoes.js (se existir na mesma pasta, também será carregado) -->
+  <script src="edicoes.js"></script>
+
+  <!-- Banco de edições embutido no próprio index.html -->
+  <script id="dados-embutidos" type="application/json">
+[
+  {
+    "id": "2026-12-24",
+    "data": "Quinta-feira, 24 de Dezembro de 2026",
+    "dataCurta": "24/12/2026",
+    "meta": "358º dia do ano • Falta 1 dia para o Natal • Faltam 7 dias para acabar o ano",
+    "clima": "28°C (Mín 28°C / Máx 31°C • Chuva 35%)",
+    "dolar": "R$ 5,648",
+    "euro": "R$ 6,026",
+    "frase": {
+      "texto": "Embora ninguém possa voltar atrás e fazer um novo começo, qualquer um pode começar agora e fazer um novo fim.",
+      "autor": "Chico Xavier"
+    },
+    "secoes": {
+      "hojeEDia": [
+        "Véspera de Natal (Wikipédia)",
+        "Memória da Trégua de Natal — 1914 (Wikipédia)",
+        "Independência da Líbia — 1951 (Wikipédia)"
+      ],
+      "eventosHistoricos": [
+        "1818: Primeira apresentação da canção Noite Feliz, na igreja de St. Nikolaus, em Oberndorf, Áustria (Wikipédia).",
+        "1968: Tripulação da Apollo 8 entra em órbita ao redor da Lua e transmite imagens ao vivo para a Terra (Wikipédia)."
+      ],
+      "aniversariantes": {
+        "AL": [
+          "São José da Tapera"
+        ],
+        "PA": [
+          "Cametá"
+        ]
+      },
+      "ceara": [
+        {
+          "titulo": "Segurança",
+          "texto": "Nove policiais civis recém-ingressos no Ceará são presos sob suspeita de participação em fraude no concurso da corporação.",
+          "fonte": "G1 Ceará"
+        },
+        {
+          "titulo": "Orçamento 2027",
+          "texto": "Assembleia Legislativa do Ceará (Alece) aprova orçamento estadual de R$ 52,4 bilhões para o próximo ano.",
+          "fonte": "Sobral em Revista"
+        },
+        {
+          "titulo": "Serviços no Natal",
+          "texto": "Samu 192 e quatro bancos de leite funcionam normalmente no feriado, enquanto Hemoce e museus estaduais ficam fechados hoje.",
+          "fonte": "Governo do Ceará"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Indulto de Natal",
+          "texto": "Lula assina decreto de indulto natalino de 2026 deixando de fora condenados por atos antidemocráticos, facções e crimes hediondos.",
+          "fonte": "G1 / Globo"
+        },
+        {
+          "titulo": "Segurança",
+          "texto": "Polícia Civil do DF cumpre mandados em 14 cidades de oito estados contra grupos extremistas suspeitos de planejar ataques em Brasília.",
+          "fonte": "Agência Brasil"
+        },
+        {
+          "titulo": "Onda de calor",
+          "texto": "Massa de ar quente reduz chuvas e eleva temperaturas no Natal, com previsão de até 40°C no Rio de Janeiro e 38°C em São Paulo.",
+          "fonte": "Folha de S.Paulo"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Equipe Econômica",
+          "texto": "Ibovespa avançou 0,63% após o futuro ministro Luiz Carlos Trabuco anunciar Felipe Salto no Tesouro e Samuel Pessôa na Política Econômica.",
+          "fonte": "Portal do Holanda"
+        },
+        {
+          "titulo": "Bancos hoje (24)",
+          "texto": "Agências abrem em horário reduzido, das 9h às 11h (horário de Brasília); Pix e aplicativos seguem normais.",
+          "fonte": "Agência Brasil"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Ucrânia e Rússia",
+          "texto": "Entra em vigor a primeira trégua de 48 horas mediada pelos EUA para o Natal, após ataques recentes deixarem ao menos 20 mortos.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "Diplomacia",
+          "texto": "Brasil aceita o embaixador indicado pelos EUA após entendimento entre Mauro Vieira e Marco Rubio, encerrando impasse desde agosto.",
+          "fonte": "Opera Mundi"
+        },
+        {
+          "titulo": "Tecnologia e Guerra",
+          "texto": "Reportagem aponta uso de inteligência artificial pela Rússia para recrutar combatentes estrangeiros na guerra da Ucrânia.",
+          "fonte": "The New York Times"
+        },
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Trump afirma que EUA e Israel não planejam retomar grandes ações militares contra o Irã no curto prazo, mas mantém pressão sobre Teerã.",
+          "fonte": "ISW"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol Cearense",
+          "texto": "Ex-Palmeiras, Luciano Paciello é confirmado como novo CEO do Fortaleza para 2027; no Ceará, o volante Richardson se despediu do clube.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Árvores de Natal feitas de redes em Fortaleza ganham destaque na imprensa internacional durante os 30 anos do Ceará Natal de Luz.",
+          "fonte": "G1 Ceará"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "A maior Superlua desde fevereiro de 2019 ilumina o céu brasileiro nesta véspera de Natal — Lua cheia na data só voltará a ocorrer em 2034.",
+          "fonte": "Agência Brasil"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "O primeiro cartão de Natal surgiu na Inglaterra em 1843, ilustrado por John Calcott Horsley a pedido de Henry Cole, com mil cópias impressas.",
+          "fonte": "Guia dos Curiosos"
+        }
+      ]
+    },
+    "reflexao": "Nesta véspera de Natal, lembre-se de que os melhores presentes não cabem em caixas: são a presença sincera, a escuta generosa e o carinho compartilhado à mesa."
+  },
+  {
+    "id": "2026-12-21",
+    "data": "Segunda-feira, 21 de Dezembro de 2026",
+    "dataCurta": "21/12/2026",
+    "meta": "355º dia do ano • Faltam 4 dias para o Natal • Faltam 10 dias para acabar o ano",
+    "clima": "29°C (Mín 27°C / Máx 31°C • Chuva 15%)",
+    "dolar": "R$ 5,659",
+    "euro": "R$ 6,046",
+    "frase": {
+      "texto": "Não estrague o que você tem desejando o que você não tem.",
+      "autor": "Epicuro"
+    },
+    "secoes": {
+      "hojeEDia": [
+        "Solstício de Dezembro — início do verão no hemisfério sul (Wikipédia)",
+        "Dia do Atleta (Wikipédia)",
+        "Dia Mundial do Basquetebol (Wikipédia)",
+        "Dia de São Pedro Canísio (Wikipédia)"
+      ],
+      "eventosHistoricos": [
+        "1910: A faixa presidencial brasileira é instituída por decreto pelo presidente Hermes da Fonseca (Wikipédia).",
+        "1968: Lançamento da missão Apollo 8, levando a primeira tripulação humana em trajetória lunar (Wikipédia)."
+      ],
+      "aniversariantes": {
+        "CE": [
+          "Ararendá"
+        ]
+      },
+      "ceara": [
+        {
+          "titulo": "Clima",
+          "texto": "O verão começa nesta segunda (21) e especialistas alertam que 2026 pode fechar como o ano mais quente da história, reforçando cuidados no Ceará.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Sergipe",
+          "texto": "Carro blindado da prefeita de Aracaju, Emília Corrêa, é alvo de disparos após desfile natalino; ninguém ficou ferido.",
+          "fonte": "G1 Sergipe"
+        },
+        {
+          "titulo": "Agenda em Fortaleza",
+          "texto": "Capital entra na semana do Natal com atrações gratuitas, incluindo o Coral da Luz na Praça do Ferreira e a Cantata de Natal da Unifor.",
+          "fonte": "Agitando Fortaleza"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Itamaraty",
+          "texto": "Presidente Lula confirma o diplomata Audo Faleiro como novo chanceler do Brasil para o quarto mandato.",
+          "fonte": "Opera Mundi"
+        },
+        {
+          "titulo": "Ministérios",
+          "texto": "Em transmissão ao vivo neste domingo (20), Lula anuncia nomes da nova equipe ministerial e promete divulgar os demais a partir de hoje.",
+          "fonte": "Agência Brasil"
+        },
+        {
+          "titulo": "Indulto e Posse",
+          "texto": "Lula deve manter restrições no indulto de Natal para condenados do 8/1 e facções; Janja anunciou atrações do festival da posse.",
+          "fonte": "Folha de S.Paulo"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Segurança Bancária",
+          "texto": "Banco Central estabelece novos limites para movimentação de dinheiro fora do horário comercial.",
+          "fonte": "Globo"
+        },
+        {
+          "titulo": "Dividendos",
+          "texto": "Petrobras paga dividendos e JCP referentes à posição de agosto, em cerca de R$ 0,67 brutos por ação.",
+          "fonte": "Exame"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Navio pega fogo no porto de Ras Isa, no Iêmen — controlado pelos houthis — após relatos de bombardeio da coalizão liderada pela Arábia Saudita.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "Tecnologia",
+          "texto": "China ameaça adotar medidas contundentes contra os EUA após o Senado americano endurecer restrições a chips de IA.",
+          "fonte": "TV Sim Brasil"
+        },
+        {
+          "titulo": "Jordânia",
+          "texto": "Governo executa nove condenados por terrorismo, incluindo três autores do ataque a um funeral em igreja cristã na cidade de Karak.",
+          "fonte": "G1 Mundo"
+        },
+        {
+          "titulo": "Israel",
+          "texto": "Governo de Gadi Eisenkot responsabiliza a oposição pela violência registrada durante manifestações convocadas por Benjamin Netanyahu.",
+          "fonte": "Deutsche Welle"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol Cearense",
+          "texto": "Fortaleza oficializa Marcelo Sant'Ana como novo Executivo de Futebol da SAF, após encaminhar a renovação de Juan Pablo Vojvoda até 2028.",
+          "fonte": "Fortaleza EC"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Começa a temporada natalina da Iceland — Terra de Gelo em Fortaleza, com mais de 30 toneladas em esculturas interativas a -15°C.",
+          "fonte": "Sympla"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "Novo episódio do Mundo Super destaca o avanço dos aviões elétricos e o debate científico sobre o futuro do Índice de Massa Corporal (IMC).",
+          "fonte": "Superinteressante"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "Em 1582, para corrigir o calendário juliano, o papa Gregório XIII suprimiu dez dias de outubro — após o dia 4, saltou direto para o dia 15.",
+          "fonte": "Guia dos Curiosos"
+        }
+      ]
+    },
+    "reflexao": "Comece a semana pelo que realmente importa: um passo firme e tranquilo pela manhã vale mais do que correr o dia inteiro sem direção."
+  },
+  {
+    "id": "2026-12-20",
+    "data": "Domingo, 20 de Dezembro de 2026",
+    "dataCurta": "20/12/2026",
+    "meta": "354º dia do ano • Faltam 5 dias para o Natal • Faltam 11 dias para acabar o ano",
+    "clima": "31°C (Mín 27°C / Máx 31°C • Chuva 25%)",
+    "dolar": "R$ 5,659",
+    "euro": "R$ 6,046",
+    "frase": {
+      "texto": "A felicidade não é algo pronto. Ela vem das suas próprias ações.",
+      "autor": "Dalai Lama"
+    },
+    "secoes": {
+      "hojeEDia": [
+        "Dia Internacional da Solidariedade Humana (Wikipédia)",
+        "Dia do Mecânico — Brasil (Wikipédia)",
+        "Dia de São Domingos de Silos (Wikipédia)",
+        "Dia de São Filógono de Antioquia (Wikipédia)"
+      ],
+      "eventosHistoricos": [
+        "1971: Fundação da organização internacional de ajuda humanitária Médicos sem Fronteiras, em Paris (Wikipédia).",
+        "1979: O pluripartidarismo retorna à legalidade no Brasil (Wikipédia)."
+      ],
+      "aniversariantes": {
+        "CE": [
+          "Ibiapina",
+          "Jaguaribe",
+          "Pacoti",
+          "Saboeiro"
+        ],
+        "MS": [
+          "Dourados"
+        ],
+        "PE": [
+          "Chã Grande",
+          "Feira Nova",
+          "Passira",
+          "Trindade",
+          "Tupanatinga"
+        ]
+      },
+      "ceara": [
+        {
+          "titulo": "Tecnologia",
+          "texto": "Novas regras dos EUA para exportação de chips de IA podem atrasar as obras do data center do TikTok em Caucaia, na Região Metropolitana de Fortaleza.",
+          "fonte": "G1 Ceará"
+        },
+        {
+          "titulo": "Educação e Clima",
+          "texto": "Calor extremo e salas sem ventilação adequada afetam saúde e rendimento em escolas de Caucaia, motivando recomendação do Ministério Público.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Meio Ambiente",
+          "texto": "Manchas de óleo atingiram 11 praias de Pernambuco, Rio Grande do Norte e Paraíba, levando autoridades a orientar que banhistas evitem o mar.",
+          "fonte": "Correio do Povo-AL"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Congresso",
+          "texto": "Parlamentares estendem os trabalhos para tentar votar o marco regulatório da inteligência artificial antes do recesso.",
+          "fonte": "UOL"
+        },
+        {
+          "titulo": "Eleições e Economia",
+          "texto": "Fernando Haddad não descarta candidatura presidencial em 2030, exalta legado econômico e alerta para risco de recessão técnica no início de 2027.",
+          "fonte": "Folha de S.Paulo"
+        },
+        {
+          "titulo": "Meio Ambiente",
+          "texto": "Governo federal prevê declarar crise hídrica em quatro rios da Amazônia até fevereiro devido aos impactos prolongados do El Niño.",
+          "fonte": "ICL Notícias"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Reforma Tributária",
+          "texto": "Ministério da Fazenda acolhe pedido de entidades empresariais e tenta acordo no STF para adiar o início dos novos impostos para março de 2027.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Telecomunicações",
+          "texto": "BNDES receberá até R$ 213 milhões de fundo público do setor para financiar projetos de conectividade no país.",
+          "fonte": "UOL"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Europa",
+          "texto": "Autoridades dos EUA suspeitam de envolvimento da inteligência militar russa nas explosões ocorridas em uma fábrica de explosivos na Sérvia.",
+          "fonte": "The New York Times"
+        },
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Teerã alerta Washington para riscos maiores às tropas americanas caso os combates sejam retomados no conflito envolvendo o Irã.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "América Latina",
+          "texto": "Tribunal chileno suspende operações de mineradora após vazamento de rejeitos metálicos em afluente do rio Mapocho, em Santiago.",
+          "fonte": "Opera Mundi"
+        },
+        {
+          "titulo": "França",
+          "texto": "Protestos contra o custo de vida mobilizam 70 mil policiais em todo o país e terminam com 662 pessoas presas.",
+          "fonte": "Jovem Pan"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol Cearense",
+          "texto": "Fortaleza acerta a renovação do técnico Juan Pablo Vojvoda até o fim de 2028; no Ceará, João Paulo Silva assinou carta-renúncia da presidência.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Waldonys encerra a programação gratuita do Ceará Natal de Luz na Praça Portugal, em Fortaleza, ao lado da árvore de redes de 36 metros.",
+          "fonte": "Portal Terra da Luz"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "Novos estudos geofísicos sugerem que o complexo funerário de Tutancâmon pode ser bem maior do que se pensava, reabrindo a busca pelo túmulo de Nefertiti.",
+          "fonte": "National Geographic"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "Descoberto em 1781 por William Herschel, o planeta Urano foi batizado originalmente de Georgium Sidus, em homenagem ao rei Jorge III da Inglaterra.",
+          "fonte": "Guia dos Curiosos"
+        }
+      ]
+    },
+    "reflexao": "O domingo é o lembrete de que a vida não é apenas uma lista de tarefas. Desacelere o passo, recarregue o ânimo e deixe espaço para o que realmente faz bem."
+  }
+]
+  </script>
+
+  <script>
+    const STORAGE_KEY = "giro_mundo_arquivo_v1";
+    let EDICOES = [];
+    let indiceAtual = 0;
+    let escalaFonte = 1;
+
+    function lerEmbutidas() {
+      try {
+        const raw = document.getElementById("dados-embutidos").textContent;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function lerLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarLocal(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function normalizarEdicao(ed) {
+      if (!ed || typeof ed !== "object") return null;
+      const copia = JSON.parse(JSON.stringify(ed));
+      if (!copia.id) {
+        copia.id = (copia.data || "edicao-" + Date.now()).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
+      if (!copia.dataCurta) {
+        copia.dataCurta = copia.data || copia.id;
+      }
+      copia.frase = copia.frase || { texto: "", autor: "" };
+      copia.secoes = copia.secoes || {};
+      return copia;
+    }
+
+    function carregarTodasEdicoes() {
+      const mapa = new Map();
+      // Ordem de prioridade: localStorage > edicoes.js externo > dados embutidos no HTML
+      const fontes = [
+        ...lerLocal(),
+        ...(Array.isArray(window.EDICOES_ARQUIVO) ? window.EDICOES_ARQUIVO : []),
+        ...(window.EDICAO_HOJE ? [window.EDICAO_HOJE] : []),
+        ...lerEmbutidas()
+      ];
+
+      fontes.forEach(item => {
+        const norm = normalizarEdicao(item);
+        if (norm && !mapa.has(norm.id)) {
+          mapa.set(norm.id, norm);
+        }
+      });
+
+      EDICOES = Array.from(mapa.values());
+      // Ordena por id decrescente quando segue formato YYYY-MM-DD
+      EDICOES.sort((a, b) => (b.id || "").localeCompare(a.id || ""));
+    }
+
+    function getLinkCanal() {
+      return localStorage.getItem("giro_mundo_wa_link") || "";
+    }
+
+    function atualizarBotaoCanal() {
+      const link = getLinkCanal();
+      const btn = document.getElementById("btn-canal-wa");
+      if (link) {
+        btn.href = link;
+        btn.onclick = null;
+      } else {
+        btn.href = "#";
+        btn.onclick = function (e) {
+          e.preventDefault();
+          abrirConfig();
+        };
+      }
+    }
+
+    function renderListaNoticias(id, lista) {
+      const el = document.getElementById(id);
+      el.innerHTML = "";
+      (lista || []).forEach(item => {
+        const li = document.createElement("li");
+        li.className = "news-item";
+        li.innerHTML = `<strong>${item.titulo}:</strong> ${item.texto} <span class="source-tag">(${item.fonte})</span>`;
+        el.appendChild(li);
+      });
+    }
+
+    function renderControlesArquivo() {
+      const sel = document.getElementById("select-edicao");
+      sel.innerHTML = EDICOES.map((ed, idx) => {
+        const tag = idx === 0 ? " (Mais recente)" : "";
+        return `<option value="${idx}" ${idx === indiceAtual ? "selected" : ""}>${ed.data}${tag}</option>`;
+      }).join("");
+
+      document.getElementById("total-edicoes").textContent = EDICOES.length;
+
+      const grid = document.getElementById("el-arquivo-grid");
+      grid.innerHTML = EDICOES.map((ed, idx) => {
+        const primeiraManchete =
+          (ed.secoes.ceara && ed.secoes.ceara[0] && ed.secoes.ceara[0].texto) ||
+          (ed.secoes.brasil && ed.secoes.brasil[0] && ed.secoes.brasil[0].texto) ||
+          ed.meta || "";
+        return `
+          <button class="archive-item ${idx === indiceAtual ? "active" : ""}" onclick="selecionarEdicao(${idx})">
+            <div class="archive-item-date">${idx === 0 ? "🆕 " : "📰 "}${ed.dataCurta || ed.data}</div>
+            <div style="font-size:0.78rem; color:var(--accent); font-weight:600; margin-top:2px;">${ed.data}</div>
+            <div class="archive-item-preview">${primeiraManchete}</div>
+          </button>
+        `;
+      }).join("");
+
+      const manage = document.getElementById("manage-list");
+      manage.innerHTML = EDICOES.map((ed, idx) => `
+        <div class="manage-row">
+          <div><strong>${ed.dataCurta || ed.id}</strong> — ${ed.data}</div>
+          <button class="btn btn-danger" onclick="excluirEdicao(${idx})">Excluir</button>
+        </div>
+      `).join("");
+    }
+
+    function renderEdicao() {
+      if (EDICOES.length === 0) return;
+      const ed = EDICOES[indiceAtual] || EDICOES[0];
+
+      document.getElementById("el-data").textContent = "📅 " + ed.data;
+      document.getElementById("el-titulo-edicao").textContent = indiceAtual === 0 ? "Edição Mais Recente" : "Edição de Arquivo";
+      document.getElementById("el-meta").textContent = ed.meta || "";
+      document.getElementById("el-clima").textContent = ed.clima || "—";
+      document.getElementById("el-cambio").textContent = `Dólar ${ed.dolar || "—"} • Euro ${ed.euro || "—"}`;
+      document.getElementById("el-frase-texto").textContent = ed.frase.texto ? `"${ed.frase.texto}"` : "";
+      document.getElementById("el-frase-autor").textContent = ed.frase.autor ? "— " + ed.frase.autor : "";
+      document.getElementById("el-reflexao").textContent = ed.reflexao ? `"${ed.reflexao}"` : "";
+
+      document.getElementById("past-banner").classList.toggle("show", indiceAtual > 0);
+
+      document.getElementById("el-hoje-dia").innerHTML = (ed.secoes.hojeEDia || []).map(i => `<li>${i}</li>`).join("");
+      document.getElementById("el-historicos").innerHTML = (ed.secoes.eventosHistoricos || []).map(i => `<li>${i}</li>`).join("");
+
+      const anivEl = document.getElementById("el-aniversariantes");
+      const aniv = ed.secoes.aniversariantes || {};
+      const ufs = Object.keys(aniv).sort();
+      if (ufs.length === 0) {
+        anivEl.innerHTML = "<p style='color:var(--text-muted)'>Sem municípios aniversariantes nos critérios deste dia.</p>";
+      } else {
+        anivEl.innerHTML = ufs.map(uf => `<div><span class="uf-badge">${uf}</span>${aniv[uf].join(", ")}</div>`).join("");
+      }
+
+      renderListaNoticias("el-ceara", ed.secoes.ceara);
+      renderListaNoticias("el-brasil", ed.secoes.brasil);
+      renderListaNoticias("el-economia", ed.secoes.economia);
+      renderListaNoticias("el-mundo", ed.secoes.mundo);
+      renderListaNoticias("el-esportes", ed.secoes.esportesCultura);
+      renderListaNoticias("el-curiosidades", ed.secoes.curiosidades);
+
+      renderControlesArquivo();
+      atualizarBotaoCanal();
+    }
+
+    function selecionarEdicao(idx) {
+      if (idx < 0 || idx >= EDICOES.length) return;
+      indiceAtual = idx;
+      renderEdicao();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buscarNoArquivo(termo) {
+      const q = termo.trim().toLowerCase();
+      const panel = document.getElementById("search-panel");
+      if (q.length < 2) {
+        panel.classList.remove("show");
+        return;
+      }
+
+      const hits = [];
+      EDICOES.forEach((ed, idx) => {
+        const bloco = JSON.stringify(ed).toLowerCase();
+        if (bloco.includes(q)) {
+          const todas = [
+            ...(ed.secoes.ceara || []),
+            ...(ed.secoes.brasil || []),
+            ...(ed.secoes.economia || []),
+            ...(ed.secoes.mundo || []),
+            ...(ed.secoes.esportesCultura || []),
+            ...(ed.secoes.curiosidades || [])
+          ];
+          const trecho = todas.find(n => (n.titulo + " " + n.texto).toLowerCase().includes(q));
+          hits.push({
+            idx,
+            data: ed.data,
+            resumo: trecho ? `${trecho.titulo}: ${trecho.texto}` : ed.meta
+          });
+        }
+      });
+
+      document.getElementById("search-count").textContent = `${hits.length} edição(ões) encontrada(s) para "${termo}"`;
+      document.getElementById("search-results").innerHTML = hits.length
+        ? hits.map(h => `
+            <div class="search-hit" onclick="selecionarEdicao(${h.idx}); limparBusca();">
+              <div style="font-weight:700; color:var(--primary); font-size:0.86rem;">📅 ${h.data}</div>
+              <div style="font-size:0.83rem; color:var(--text-muted); margin-top:3px;">${h.resumo}</div>
+            </div>
+          `).join("")
+        : "<p style='font-size:0.86rem; color:var(--text-muted); margin-top:8px;'>Nenhuma edição encontrada com esse termo.</p>";
+
+      panel.classList.add("show");
+    }
+
+    function limparBusca() {
+      document.getElementById("input-busca").value = "";
+      document.getElementById("search-panel").classList.remove("show");
+    }
+
+    function gerarTextoWhatsApp() {
+      const ed = EDICOES[indiceAtual] || EDICOES[0];
+      const link = getLinkCanal() || "[SEU LINK DO CANAL]";
+      const aniv = ed.secoes.aniversariantes || {};
+      const anivTexto = Object.keys(aniv).sort().map(uf => `• *${uf}:* ${aniv[uf].join(", ")}`).join("\n") || "• Sem registros hoje";
+      const fmt = (arr) => (arr || []).map(i => `• *${i.titulo}:* ${i.texto} _(${i.fonte})_`).join("\n");
+      const fmtSimples = (arr) => (arr || []).map(i => `• ${i}`).join("\n");
+
+      return `🌎 *GIRO MUNDO — INFORMATIVO DIÁRIO* 🗞️\n\n` +
+        `📅 *${ed.data}*\n` +
+        `⏳ ${ed.meta}\n` +
+        `🌦️ *Fortaleza - CE:* ${ed.clima}\n` +
+        `💭 _"${ed.frase.texto}"_ — ${ed.frase.autor}\n\n` +
+        `🗓️ *HOJE É DIA...*\n${fmtSimples(ed.secoes.hojeEDia)}\n\n` +
+        `📜 *EVENTOS HISTÓRICOS*\n${fmtSimples(ed.secoes.eventosHistoricos)}\n\n` +
+        `🎉 *MUNICÍPIOS ANIVERSARIANTES*\n${anivTexto}\n\n` +
+        `☀️ *CEARÁ & NORDESTE*\n${fmt(ed.secoes.ceara)}\n\n` +
+        `🇧🇷 *BRASIL & POLÍTICA*\n${fmt(ed.secoes.brasil)}\n\n` +
+        `💰 *ECONOMIA RÁPIDA*\n• *Câmbio:* Dólar ${ed.dolar} | Euro ${ed.euro}\n${fmt(ed.secoes.economia)}\n\n` +
+        `🌍 *MUNDO E GEOPOLÍTICA*\n${fmt(ed.secoes.mundo)}\n\n` +
+        `⚽ *ESPORTES & CULTURA*\n${fmt(ed.secoes.esportesCultura)}\n\n` +
+        `🧠🗣️ *CURIOSIDADES*\n${fmt(ed.secoes.curiosidades)}\n\n` +
+        `✨ *Reflexão do Dia:* _${ed.reflexao}_\n\n` +
+        `---\n🌎 _Giro Mundo — Informar bem, em poucos minutos._\n` +
+        `📤 _Gostou? Encaminhe para um amigo._\n` +
+        `📲 _Receba todo dia cedo:_ ${link}`;
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function copiarWhatsApp() {
+      navigator.clipboard.writeText(gerarTextoWhatsApp()).then(() => {
+        mostrarToast("✓ Edição copiada para o WhatsApp!");
+      }).catch(() => mostrarToast("Não foi possível copiar automaticamente."));
+    }
+
+    function compartilhar() {
+      const ed = EDICOES[indiceAtual] || EDICOES[0];
+      if (navigator.share) {
+        navigator.share({ title: "Giro Mundo 🌎 — " + ed.data, text: gerarTextoWhatsApp() }).catch(() => {});
+      } else {
+        copiarWhatsApp();
+      }
+    }
+
+    function filtrar(categoria, btn) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".card[data-categoria]").forEach(card => {
+        card.classList.toggle("hidden", categoria !== "todas" && card.dataset.categoria !== categoria);
+      });
+    }
+
+    function ajustarFonte(delta) {
+      escalaFonte = Math.min(1.3, Math.max(0.85, escalaFonte + delta));
+      document.documentElement.style.setProperty("--font-scale", escalaFonte.toFixed(2));
+    }
+
+    function alternarTema() {
+      const dark = document.body.classList.toggle("dark");
+      document.getElementById("btn-tema").textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem("giro_mundo_dark", dark ? "1" : "0");
+    }
+
+    function abrirConfig() {
+      document.getElementById("input-wa-link").value = getLinkCanal();
+      document.getElementById("modal-config").classList.add("open");
+    }
+
+    function fecharConfig() {
+      document.getElementById("modal-config").classList.remove("open");
+    }
+
+    function salvarConfig() {
+      localStorage.setItem("giro_mundo_wa_link", document.getElementById("input-wa-link").value.trim());
+      atualizarBotaoCanal();
+      fecharConfig();
+      mostrarToast("✓ Link do Canal salvo!");
+    }
+
+    function abrirEditor() {
+      renderControlesArquivo();
+      document.getElementById("modal-editor").classList.add("open");
+    }
+
+    function fecharEditor() {
+      document.getElementById("modal-editor").classList.remove("open");
+    }
+
+    function preencherExemplo() {
+      const exemplo = {
+        id: "2026-12-25",
+        data: "Sexta-feira, 25 de Dezembro de 2026",
+        dataCurta: "25/12/2026",
+        meta: "359º dia do ano • Feliz Natal! • Faltam 6 dias para acabar o ano",
+        clima: "29°C (Mín 27°C / Máx 31°C • Chuva 20%)",
+        dolar: "R$ 5,648",
+        euro: "R$ 6,026",
+        frase: { texto: "Sua frase do dia aqui.", autor: "Autor" },
+        secoes: {
+          hojeEDia: ["Natal (Wikipédia)"],
+          eventosHistoricos: ["Evento histórico do dia (Wikipédia)."],
+          aniversariantes: { CE: ["Cidade Exemplo"] },
+          ceara: [{ titulo: "Destaque", texto: "Resumo da notícia do Ceará.", fonte: "Diário do Nordeste" }],
+          brasil: [{ titulo: "Destaque", texto: "Resumo da notícia do Brasil.", fonte: "Agência Brasil" }],
+          economia: [{ titulo: "Mercado", texto: "Resumo econômico.", fonte: "Globo" }],
+          mundo: [{ titulo: "Geopolítica", texto: "Resumo internacional.", fonte: "Al Jazeera" }],
+          esportesCultura: [{ titulo: "Esportes", texto: "Resumo esportivo/cultural.", fonte: "O Povo" }],
+          curiosidades: [{ titulo: "Atual", texto: "Curiosidade do dia.", fonte: "Superinteressante" }]
+        },
+        reflexao: "Sua reflexão positiva do dia."
+      };
+      document.getElementById("input-nova-edicao").value = JSON.stringify(exemplo, null, 2);
+    }
+
+    function parseEntradaEdicao(texto) {
+      let limpo = texto.trim();
+      // Remove prefixo window.EDICAO_HOJE = ou Window.EDICAO_HOJE =
+      limpo = limpo.replace(/^(window|Window)\.EDICAO_HOJE\s*=\s*/i, "");
+      limpo = limpo.replace(/;\s*$/, "");
+      // Primeiro tenta JSON estrito, depois objeto JS seguro
+      try {
+        return JSON.parse(limpo);
+      } catch (e) {
+        return new Function("return (" + limpo + ")")();
+      }
+    }
+
+    function adicionarNovaEdicao() {
+      const raw = document.getElementById("input-nova-edicao").value;
+      if (!raw.trim()) {
+        mostrarToast("Cole o código da nova edição antes de salvar.");
+        return;
+      }
+      try {
+        const obj = normalizarEdicao(parseEntradaEdicao(raw));
+        if (!obj || !obj.data) throw new Error("Falta o campo 'data'.");
+        // Substitui se já existir o mesmo id, ou adiciona no topo
+        EDICOES = EDICOES.filter(e => e.id !== obj.id);
+        EDICOES.unshift(obj);
+        EDICOES.sort((a, b) => (b.id || "").localeCompare(a.id || ""));
+        salvarLocal(EDICOES);
+        indiceAtual = EDICOES.findIndex(e => e.id === obj.id);
+        document.getElementById("input-nova-edicao").value = "";
+        renderEdicao();
+        mostrarToast("✓ Edição salva no arquivo! Baixe o arquivo atualizado para publicar.");
+      } catch (err) {
+        alert("Não consegui ler o formato colado. Verifique se colou o bloco completo.\nDetalhe: " + err.message);
+      }
+    }
+
+    function excluirEdicao(idx) {
+      if (EDICOES.length <= 1) {
+        mostrarToast("Mantenha pelo menos 1 edição no site.");
+        return;
+      }
+      if (!confirm("Remover a edição de " + EDICOES[idx].data + " do arquivo?")) return;
+      EDICOES.splice(idx, 1);
+      salvarLocal(EDICOES);
+      indiceAtual = 0;
+      renderEdicao();
+      mostrarToast("Edição removida.");
+    }
+
+    function acionarDownload(nomeArquivo, conteudo, tipoMime) {
+      const blob = new Blob([conteudo], { type: tipoMime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nomeArquivo;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function baixarEdicoesJs() {
+      const conteudo = "window.EDICOES_ARQUIVO = " + JSON.stringify(EDICOES, null, 2) + ";\n";
+      acionarDownload("edicoes.js", conteudo, "application/javascript;charset=utf-8");
+      mostrarToast("⬇️ edicoes.js baixado com " + EDICOES.length + " edições!");
+    }
+
+    function baixarIndexAtualizado() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      const toastEl = clone.querySelector("#toast");
+      if (toastEl) toastEl.classList.remove("show");
+      const dadosEl = clone.querySelector("#dados-embutidos");
+      if (dadosEl) {
+        dadosEl.textContent = "\n" + JSON.stringify(EDICOES, null, 2).replace(/<\/script>/g, "<\\/script>") + "\n  ";
+      }
+      const htmlFinal = "<!DOCTYPE html>\n" + clone.outerHTML;
+      acionarDownload("index.html", htmlFinal, "text/html;charset=utf-8");
+      mostrarToast("⬇️ index.html baixado com " + EDICOES.length + " edições salvas!");
+    }
+
+    if (localStorage.getItem("giro_mundo_dark") === "1") {
+      document.body.classList.add("dark");
+      document.getElementById("btn-tema").textContent = "☀️";
+    }
+
+    carregarTodasEdicoes();
+    renderEdicao();
+  </script>
+</body>
+</html>
