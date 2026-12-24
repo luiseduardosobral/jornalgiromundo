@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giro Mundo: notícias do Ceará, do Brasil e do mundo</title>
+<meta name="description" content="Boas e importantes notícias do Brasil e do mundo, com fonte verificada e em linguagem simples. Uma edição por dia, para ler em poucos minutos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Giro Mundo">
+<meta property="og:description" content="Boas e importantes notícias do Brasil e do mundo, com fonte verificada e em linguagem simples.">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/NASA-Apollo8-Dec24-Earthrise.jpg?width=1280">
+<meta name="theme-color" content="#071B2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23fff' stroke='%23134A78' stroke-width='7'/%3E%3Cpath d='M22 50a28 28 0 0 1 56 0z' fill='%23F5A41C'/%3E%3Cpath d='M8 56c14-8 28-6 42 1s28 7 42-1c-3 22-20 38-42 38S11 78 8 56z' fill='%23134A78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --fundo:#FFFFFF; --faixa:#FBF4E6; --tinta:#17222E; --suave:#566573; --linha:#E4E1DA;
+  --azul:#134A78; --noite:#071B2C; --amarelo:#F5A41C; --laranja:#B9481A;
+  --letra:1;
+}
+html.escuro{
+  color-scheme:dark;
+  --fundo:#0C1722; --faixa:#122231; --tinta:#ECF1F5; --suave:#A3B3C1; --linha:#263849;
+  --azul:#8CC4F0; --laranja:#F59A6C;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:Lora,Georgia,serif;font-size:calc(18px * var(--letra));line-height:1.6;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,button,select,input,nav,.ui{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,select,input,textarea{font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:4px}
+.centro{width:min(1200px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* Capa */
+.capa{position:relative;background:#000;color:#fff;min-height:min(780px,94vh);display:flex;flex-direction:column;overflow:hidden}
+.capa>img{position:absolute;left:0;top:0;width:140%;max-width:none;height:100%;object-fit:cover;object-position:50% 68%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.28) 52%,rgba(0,0,0,0) 70%)}
+.capa>*:not(img){position:relative;z-index:1}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.marca svg{width:46px;height:46px;flex:none}
+.redes{display:flex;gap:22px;font-size:15px;font-weight:600}
+.redes a{text-decoration:none;padding:10px 0}
+.redes a:hover{text-decoration:underline;text-underline-offset:5px}
+.chamada{margin-block:auto;padding-block:40px 64px}
+.chamada .dia{font-size:15px;font-weight:600;color:#FFD58C;margin-bottom:18px}
+.capa h1{font-weight:800;font-size:clamp(34px,5.4vw,64px);line-height:1.06;letter-spacing:-.025em;max-width:11em;text-wrap:balance}
+.chamada .sub{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:29em;margin-top:20px;color:#E6EDF3}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:6px;border:2px solid transparent;font:700 16px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;background:var(--amarelo);color:#1B1300}
+.botao:hover{background:#FFBA45}
+.botao.claro{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
+.botao.claro:hover{background:rgba(255,255,255,.14)}
+.capa .credito{color:#C9D2DA;text-align:right;padding-bottom:14px}
+.credito{font:500 12.5px/1.45 Montserrat,Arial,sans-serif;color:var(--suave)}
+.credito a{text-underline-offset:3px}
+
+/* Navegação */
+.menu{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.menu .centro{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.menu .centro::-webkit-scrollbar{display:none}
+.menu a{flex:none;font-size:15px;font-weight:600;text-decoration:none;padding:17px 0 14px;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--amarelo)}
+
+/* Abertura da edição */
+.abertura{padding-block:clamp(36px,5vw,60px) clamp(28px,3vw,40px)}
+.abertura h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.02em;color:var(--azul);text-wrap:balance}
+.abertura .meta{color:var(--suave);margin-top:8px}
+.dados{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 36px;margin-top:28px;border-block:1px solid var(--linha)}
+.dados div{padding-block:18px}
+.dados .fonte{margin:6px 0 0}
+.dados dt{font:600 14px Montserrat,Arial,sans-serif;color:var(--suave)}
+.dados dd:not(.fonte){margin:4px 0 0;font:700 clamp(18px,1.9vw,22px)/1.3 Montserrat,Arial,sans-serif}
+dl{margin:0}
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.barra select,.barra input{min-height:46px;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);padding:0 14px;max-width:100%}
+.barra input{flex:1 1 220px}
+.barra select{flex:0 1 340px}
+.leve{min-height:46px;padding:0 16px;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);font-weight:600;font-size:15px;cursor:pointer}
+.leve:hover{border-color:var(--azul)}
+.achados{margin-top:18px;border-top:3px solid var(--amarelo)}
+.achados>p{padding-top:14px;color:var(--suave)}
+.achados button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linha);padding:14px 0;cursor:pointer;font:400 17px/1.5 Lora,Georgia,serif}
+.achados strong{display:block;font:700 15px Montserrat,Arial,sans-serif;color:var(--azul)}
+.antiga{margin-top:20px;padding:14px 18px;background:var(--faixa);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+/* Boas notícias */
+.boas{background:var(--faixa)}
+.boas .centro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,72px)}
+.boas img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px}
+
+/* Editorias */
+.editoria{padding-block:clamp(38px,5vw,72px)}
+.editoria+.editoria{border-top:1px solid var(--linha)}
+.linha{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,72px);align-items:start}
+.linha img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--faixa)}
+figure .credito{margin-top:10px}
+.titulo{font-weight:800;font-size:clamp(25px,2.8vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--azul);margin-bottom:22px}
+.noticias li{padding-block:18px;border-top:1px solid var(--linha)}
+.noticias li:first-child{border-top:0;padding-top:0}
+.noticias h3{font-weight:700;font-size:16px;color:var(--laranja);margin-bottom:4px}
+.noticias p{font-size:1.08em;line-height:1.55;max-width:38em}
+.noticias li:first-child p{font-size:1.28em;line-height:1.45}
+.fonte{display:block;margin-top:6px;font:500 14px Montserrat,Arial,sans-serif;color:var(--suave)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.4vw,48px)}
+.tres img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:var(--faixa)}
+.tres .credito{min-height:2.9em}
+.tres .titulo{font-size:clamp(22px,2vw,26px);margin:20px 0 14px}
+.tres .noticias p,.tres .noticias li:first-child p{font-size:1em}
+
+/* Agenda e frase */
+.agenda{background:var(--noite);color:#fff}
+.agenda .centro{padding-block:clamp(40px,5vw,72px)}
+.agenda h3{font-size:19px;font-weight:700;color:#FFD58C;margin-bottom:12px}
+.agenda li{padding-block:7px;color:#E6EDF3}
+.agenda .fonte{color:#A9BBCB;margin-top:10px}
+.agenda b{font-family:Montserrat,Arial,sans-serif;font-weight:700;color:#fff;margin-right:6px}
+.frase{margin-top:clamp(34px,4vw,56px);padding-top:clamp(30px,4vw,48px);border-top:1px solid rgba(255,255,255,.22);max-width:none}
+.frase blockquote{margin:0;font:italic 400 clamp(23px,3vw,34px)/1.4 Lora,Georgia,serif;max-width:27em;text-wrap:balance}
+.frase cite{display:block;margin-top:14px;font:600 16px Montserrat,Arial,sans-serif;color:#FFD58C}
+
+/* Fecho */
+.reflexao{padding-block:clamp(40px,5vw,72px)}
+.reflexao p{font-size:clamp(20px,2.3vw,27px);line-height:1.5;max-width:32em}
+.receba{background:var(--amarelo);color:#1B1300}
+.receba .centro{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:clamp(32px,4vw,52px)}
+.receba h2{font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.02em}
+.receba p{margin-top:6px}
+.receba .acoes{margin:0}
+.receba .botao{background:#071B2C;color:#fff}
+.receba .botao:hover{background:#134A78}
+.receba .botao.claro{background:transparent;border-color:#1B1300;color:#1B1300}
+.receba .botao.claro:hover{background:rgba(27,19,0,.1)}
+.arquivo ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 36px}
+.arquivo button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--linha);padding:16px 0;cursor:pointer;font-weight:700;color:var(--azul)}
+.arquivo button span{display:block;margin-top:4px;font:400 16px/1.5 Lora,Georgia,serif;color:var(--suave)}
+.arquivo button:hover{border-color:var(--amarelo)}
+.arquivo button[aria-current=true]{border-top:3px solid var(--amarelo);padding-top:14px}
+footer{background:var(--noite);color:#DCE5EC;padding-block:44px 52px}
+footer .centro{display:grid;gap:26px}
+footer p{max-width:44em}
+footer .redes{flex-wrap:wrap}
+footer details{font-size:15px}
+footer summary{cursor:pointer;font:600 15px Montserrat,Arial,sans-serif;padding-block:8px}
+footer li{padding-block:4px}
+
+/* Área do editor */
+dialog{width:min(720px,calc(100% - 28px));max-height:90vh;border:0;border-radius:8px;padding:26px;background:var(--fundo);color:var(--tinta)}
+dialog::backdrop{background:rgba(7,27,44,.72)}
+dialog h2{font-size:24px;color:var(--azul)}
+dialog h3{font-size:17px;margin-top:22px}
+dialog p{font-size:16px;margin-block:6px 10px}
+dialog textarea,dialog input{width:100%;border:1px solid var(--linha);border-radius:6px;padding:12px;background:var(--fundo)}
+dialog textarea{min-height:190px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+dialog .acoes{margin-top:12px}
+dialog .item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--linha);padding-block:8px}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:#071B2C;color:#fff;border:1px solid #fff;padding:13px 20px;border-radius:6px;font:600 15px Montserrat,Arial,sans-serif;max-width:calc(100% - 32px)}
+
+@media(max-width:860px){
+  .linha,.boas .centro,.tres{grid-template-columns:minmax(0,1fr)}
+  .linha img,.boas img{aspect-ratio:3/2}
+  .tres .credito{min-height:0}
+  .dados{grid-template-columns:1fr 1fr}
+  .dados div:first-child{grid-column:span 2;border-bottom:1px solid var(--linha)}
+  .capa{min-height:88vh}
+  .capa>img{width:100%;height:160%;top:-60%;object-position:50% 50%}
+  .chamada{margin-bottom:0;padding-block:150px 32px}
+  .capa::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,.72) 52%)}
+}
+@media(max-width:480px){
+  .topo .redes{display:none}
+  .capa .botao,.receba .botao{width:100%}
+  .receba .acoes{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.capa,.menu,.barra,.receba,footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/NASA-Apollo8-Dec24-Earthrise.jpg?width=1920" alt="A Terra, azul e branca, surge acima do horizonte da Lua" fetchpriority="high">
+  <div class="centro topo">
+    <a class="marca" href="./" aria-label="Giro Mundo, página inicial">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#134A78" stroke-width="4.5"/><path d="M50 14v12M26 24l8 8M74 24l-8 8M16 46h10M74 46h10M36 17l4 10M64 17l-4 10" stroke="#F5A41C" stroke-width="5" stroke-linecap="round"/><path d="M32 50a18 18 0 0 1 36 0z" fill="#F5A41C"/><path d="M12 52h76" stroke="#134A78" stroke-width="4"/><path d="M14 66c12-8 24-6 36 0s24 4 36-4v10c-12 8-24 10-36 4s-24-8-36-2z" fill="#134A78"/><path d="M18 76c12-6 22-4 34 2s22 4 30-2c-8 12-19 18-32 18s-25-7-32-18z" fill="#EE6B36"/></svg>
+      Giro Mundo
+    </a>
+    <nav class="redes" aria-label="Redes do Giro Mundo">
+      <a data-link="telegram" href="#">Telegram</a>
+      <a data-link="instagram" href="#">Instagram</a>
+      <a data-link="whatsapp" href="#" hidden>WhatsApp</a>
+    </nav>
+  </div>
+  <div class="centro chamada">
+    <p class="dia ui" id="capa-data"></p>
+    <h1>Boas e importantes notícias do Brasil e do mundo</h1>
+    <p class="sub">Com fonte verificada e em linguagem simples, para você se informar em poucos minutos.</p>
+    <div class="acoes">
+      <a class="botao" href="#edicao">Ler a edição do dia</a>
+      <a class="botao claro" data-link="telegram" href="#">Receber no Telegram</a>
+    </div>
+  </div>
+  <p class="centro credito">A Terra vista da órbita da Lua, em 24 de dezembro de 1968. Foto: Bill Anders/NASA</p>
+</header>
+
+<nav class="menu" aria-label="Editorias">
+  <div class="centro">
+    <a href="#boas" data-sec="boasNoticias">Boas notícias</a>
+    <a href="#ceara">Ceará e Nordeste</a>
+    <a href="#brasil">Brasil</a>
+    <a href="#mundo">Mundo</a>
+    <a href="#economia">Economia</a>
+    <a href="#esportes">Esportes e cultura</a>
+    <a href="#curiosidades">Curiosidades</a>
+    <a href="#agenda">Hoje é dia</a>
+    <a href="#arquivo">Edições anteriores</a>
+  </div>
+</nav>
+
+<main>
+  <noscript><p class="centro" style="padding:30px 0">Ative o JavaScript do navegador para ler a edição.</p></noscript>
+
+  <section class="abertura centro" id="edicao">
+    <h2 id="data"></h2>
+    <p class="meta" id="meta"></p>
+    <dl class="dados">
+      <div><dt>Tempo em Fortaleza</dt><dd id="clima"></dd><dd class="fonte" data-fonte="clima"></dd></div>
+      <div><dt>Dólar</dt><dd id="dolar"></dd><dd class="fonte" data-fonte="dolar"></dd></div>
+      <div><dt>Euro</dt><dd id="euro"></dd><dd class="fonte" data-fonte="euro"></dd></div>
+    </dl>
+    <div class="barra">
+      <select id="escolher" aria-label="Escolher a edição"></select>
+      <input id="busca" type="search" placeholder="Buscar em todas as edições" aria-label="Buscar em todas as edições">
+      <button class="leve" id="copiar" type="button">Copiar para o WhatsApp</button>
+      <button class="leve" id="compartilhar" type="button">Compartilhar</button>
+      <button class="leve" id="menor" type="button" aria-label="Diminuir a letra">A−</button>
+      <button class="leve" id="maior" type="button" aria-label="Aumentar a letra">A+</button>
+      <button class="leve" id="tema" type="button">Modo escuro</button>
+    </div>
+    <div class="achados" id="achados" aria-live="polite" hidden></div>
+    <div class="antiga" id="antiga" hidden><span>Você está lendo uma edição anterior.</span><button class="leve" id="voltar" type="button">Ir para a mais recente</button></div>
+  </section>
+
+  <section class="boas" id="boas" data-bloco="boasNoticias">
+    <div class="centro">
+      <figure data-foto="boasNoticias"></figure>
+      <div><h2 class="titulo">Boas notícias</h2><ul class="noticias" data-lista="boasNoticias"></ul></div>
+    </div>
+  </section>
+
+  <section class="editoria centro" id="ceara"><div class="linha">
+    <figure data-foto="ceara"></figure>
+    <div><h2 class="titulo">Ceará e Nordeste</h2><ul class="noticias" data-lista="ceara"></ul></div>
+  </div></section>
+
+  <section class="editoria centro" id="brasil"><div class="linha">
+    <figure data-foto="brasil"></figure>
+    <div><h2 class="titulo">Brasil e política</h2><ul class="noticias" data-lista="brasil"></ul></div>
+  </div></section>
+
+  <section class="editoria centro" id="mundo"><div class="linha">
+    <figure data-foto="mundo"></figure>
+    <div><h2 class="titulo">Mundo e geopolítica</h2><ul class="noticias" data-lista="mundo"></ul></div>
+  </div></section>
+
+  <section class="editoria centro"><div class="tres">
+    <div id="economia"><figure data-foto="economia"></figure><h2 class="titulo">Economia rápida</h2><ul class="noticias" data-lista="economia"></ul></div>
+    <div id="esportes"><figure data-foto="esportesCultura"></figure><h2 class="titulo">Esportes e cultura</h2><ul class="noticias" data-lista="esportesCultura"></ul></div>
+    <div id="curiosidades"><figure data-foto="curiosidades"></figure><h2 class="titulo">Curiosidades</h2><ul class="noticias" data-lista="curiosidades"></ul></div>
+  </div></section>
+
+  <section class="agenda" id="agenda"><div class="centro">
+    <div class="tres">
+      <div><h3>Hoje é dia</h3><ul id="hoje"></ul><p class="fonte" data-fonte="hojeEDia"></p></div>
+      <div><h3>Aconteceu nesta data</h3><ul id="historia"></ul><p class="fonte" data-fonte="eventosHistoricos"></p></div>
+      <div><h3>Municípios aniversariantes</h3><ul id="cidades"></ul><p class="fonte" data-fonte="aniversariantes"></p></div>
+    </div>
+    <div class="frase" id="frase"><blockquote></blockquote><cite></cite></div>
+  </div></section>
+
+  <section class="reflexao centro" id="reflexao"><h2 class="titulo">Reflexão do dia</h2><p></p></section>
+
+  <section class="receba"><div class="centro">
+    <div><h2>Receba o Giro Mundo todo dia cedo</h2><p>Gostou? Encaminhe para um amigo.</p></div>
+    <div class="acoes">
+      <a class="botao" data-link="telegram" href="#">Entrar no Telegram</a>
+      <a class="botao claro" data-link="instagram" href="#">Seguir no Instagram</a>
+      <a class="botao claro" data-link="whatsapp" href="#" hidden>Canal no WhatsApp</a>
+    </div>
+  </div></section>
+
+  <section class="editoria arquivo centro" id="arquivo"><h2 class="titulo">Edições anteriores</h2><ul id="lista-arquivo"></ul></section>
+</main>
+
+<footer><div class="centro">
+  <p><strong class="ui">Giro Mundo.</strong> Informar bem, em poucos minutos.</p>
+  <nav class="redes" aria-label="Redes">
+    <a data-link="telegram" href="#">Telegram</a><a data-link="instagram" href="#">Instagram</a><a data-link="whatsapp" href="#" hidden>WhatsApp</a>
+  </nav>
+  <details><summary>Créditos das fotos</summary><ul id="creditos"></ul></details>
+</div></footer>
+
+<!-- Área do editor: abre quando o endereço do site termina com #editor -->
+<dialog id="editor" aria-labelledby="editor-t">
+  <h2 id="editor-t">Publicar uma edição</h2>
+  <p>Cole a edição do dia: o texto do WhatsApp ou o código da edição. Ela entra no topo, e as anteriores continuam no arquivo.</p>
+  <textarea id="nova" aria-label="Texto da edição"></textarea>
+  <div class="acoes"><button class="botao" id="salvar" type="button">Salvar edição</button></div>
+  <h3>Levar para o site</h3>
+  <p>Salvar guarda a edição só neste navegador. Para todos verem, baixe a página atualizada e troque o arquivo index.html onde o site está hospedado.</p>
+  <div class="acoes"><button class="botao" id="baixar" type="button">Baixar index.html</button><button class="leve" id="baixar-js" type="button">Baixar só edicoes.js</button></div>
+  <h3>Canal do WhatsApp</h3>
+  <p>Se você criar um canal, cole o link aqui. O botão aparece no site depois que você baixar e trocar a página.</p>
+  <input id="link-wa" type="url" placeholder="https://whatsapp.com/channel/..." aria-label="Link do canal do WhatsApp">
+  <h3>Edições salvas</h3>
+  <div id="salvas"></div>
+  <div class="acoes"><button class="leve" id="fechar" type="button">Fechar</button></div>
+</dialog>
+<div id="aviso" role="status" hidden></div>
+
+<!-- Endereços do jornal -->
+<script id="dados-site" type="application/json">{"telegram":"https://t.me/jornalgiromundo","instagram":"https://www.instagram.com/jornalgiromundo/","whatsapp":""}</script>
+
+<!-- Se existir um arquivo edicoes.js na mesma pasta, ele também é lido -->
+<script src="edicoes.js"></script>
+
+<!-- Edições guardadas na própria página -->
+<script id="dados-embutidos" type="application/json" data-gerado="2026-12-24T10:15:05.867Z">
+[
+  {
+    "frase": {
+      "texto": "A educação é um ato de amor, por isso, um ato de coragem.",
+      "autor": "Paulo Freire"
+    },
+    "fontes": {
+      "clima": "Climatempo",
+      "hojeEDia": "Wikipédia",
+      "eventosHistoricos": "Wikipédia",
+      "aniversariantes": "Calendário Nacional",
+      "dolar": "Agência Brasil, fechamento de quarta, 23",
+      "euro": "Banco Central, via SiteBarra, fechamento de quarta, 23"
+    },
+    "secoes": {
+      "aniversariantes": {
+        "AL": [
+          "São José da Tapera"
+        ],
+        "PA": [
+          "Cametá"
+        ]
+      },
+      "hojeEDia": [
+        "Véspera de Natal",
+        "Dia do Órfão",
+        "Independência da Líbia (1951)"
+      ],
+      "eventosHistoricos": [
+        "1818: \"Noite Feliz\" é apresentada pela primeira vez, na Áustria.",
+        "1914: Começa a Trégua de Natal entre soldados inimigos na Primeira Guerra Mundial."
+      ],
+      "boasNoticias": [
+        {
+          "titulo": "Saúde",
+          "texto": "SUS deve oferecer em 2027 remédio contra cinco tipos de câncer a cerca de 10 mil pacientes; falta o aval da Conitec, em janeiro.",
+          "fonte": "Jornal GGN"
+        },
+        {
+          "titulo": "África",
+          "texto": "Quênia é declarado livre do ebola após 42 dias sem novos casos.",
+          "fonte": "Al Jazeera"
+        }
+      ],
+      "ceara": [
+        {
+          "titulo": "Educação",
+          "texto": "Ceará vai receber R$ 346 milhões do Fundef antes do previsto; 60% vão para profissionais que atuaram de 1998 a 2006.",
+          "fonte": "O Povo"
+        },
+        {
+          "titulo": "Segurança",
+          "texto": "Nove policiais civis recém-ingressos são presos por suspeita de fraude no concurso da corporação; ao todo, 17 pessoas foram detidas.",
+          "fonte": "GCMAIS"
+        },
+        {
+          "titulo": "Litoral",
+          "texto": "Dez dias após a chegada do óleo, praias de PB, PE e RN estão quase limpas; a PF ainda investiga a origem.",
+          "fonte": "Brasil de Fato"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Indulto de Natal",
+          "texto": "Lula assina decreto que exclui condenados por crimes hediondos, feminicídio e ataques à democracia.",
+          "fonte": "CartaCapital"
+        },
+        {
+          "titulo": "Novo governo",
+          "texto": "Camilo Santana vai para a Casa Civil e Gleisi Hoffmann para o Desenvolvimento Social no próximo mandato de Lula.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Segurança",
+          "texto": "Operação em oito estados mira 15 suspeitos de planejar ataques em Brasília perto da posse presidencial.",
+          "fonte": "Agência Brasil"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Bolsa",
+          "texto": "Ibovespa sobe 0,63%, aos 166.987 pontos, após a confirmação da equipe do futuro ministro Luiz Carlos Trabuco.",
+          "fonte": "Região em Destake"
+        },
+        {
+          "titulo": "Inflação",
+          "texto": "Prévia de dezembro, o IPCA-15, acelera para 0,67% e acumula 5,08% em 12 meses.",
+          "fonte": "A Crítica"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Ucrânia",
+          "texto": "Rússia inicia cessar-fogo de Natal de 48 horas, após um dia de fortes bombardeios sobre cidades ucranianas.",
+          "fonte": "LaPresse"
+        },
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Irã diz que ao menos quatro petroleiros pegaram fogo ao atingir minas no Estreito de Ormuz.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "Clima",
+          "texto": "Paraguai decreta catástrofe climática por 120 dias; chuvas ligadas ao El Niño já deixaram ao menos 26 mortos no país.",
+          "fonte": "EFE"
+        },
+        {
+          "titulo": "Comércio",
+          "texto": "EUA e China prorrogam a trégua tarifária por seis meses, até 10 de julho de 2027.",
+          "fonte": "Tribuna do Agreste"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol cearense",
+          "texto": "Ex-Palmeiras, Luciano Paciello será o novo CEO do Fortaleza e começa depois do Natal.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Ceará Natal de Luz encerra a 30ª edição, mas as árvores feitas de redes seguem acesas em Fortaleza até 6 de janeiro.",
+          "fonte": "OpiniãoCE"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "A maior superlua desde fevereiro de 2019 brilhou nesta noite; lua cheia no dia de Natal, só em 2034.",
+          "fonte": "Agência Brasil"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "Na Idade Média, a \"árvore do paraíso\", enfeitada com maçãs, já era exibida em 24 de dezembro.",
+          "fonte": "National Geographic Brasil"
+        }
+      ]
+    },
+    "data": "Quinta-feira, 24 de dezembro de 2026",
+    "id": "2026-12-24",
+    "dataCurta": "24/12/2026",
+    "meta": "358º dia do ano • Falta 1 dia para o Natal • Faltam 7 dias para acabar o ano",
+    "clima": "27°C agora, com céu limpo. Mínima de 27°C, máxima de 32°C e 84% de chance de chuva, mais pela manhã",
+    "dolar": "R$ 5,648",
+    "euro": "R$ 6,0358 (PTAX)",
+    "reflexao": "Antes de arrumar a mesa, arrume o tempo: quem você ama vai lembrar mais da sua atenção do que da ceia."
+  },
+  {
+    "id": "2026-12-21",
+    "data": "Segunda-feira, 21 de Dezembro de 2026",
+    "dataCurta": "21/12/2026",
+    "meta": "355º dia do ano • Faltam 4 dias para o Natal • Faltam 10 dias para acabar o ano",
+    "clima": "29°C (Mín 27°C / Máx 31°C • Chuva 15%)",
+    "dolar": "R$ 5,659",
+    "euro": "R$ 6,046",
+    "frase": {
+      "texto": "Não estrague o que você tem desejando o que você não tem.",
+      "autor": "Epicuro"
+    },
+    "secoes": {
+      "hojeEDia": [
+        "Solstício de Dezembro — início do verão no hemisfério sul (Wikipédia)",
+        "Dia do Atleta (Wikipédia)",
+        "Dia Mundial do Basquetebol (Wikipédia)",
+        "Dia de São Pedro Canísio (Wikipédia)"
+      ],
+      "eventosHistoricos": [
+        "1910: A faixa presidencial brasileira é instituída por decreto pelo presidente Hermes da Fonseca (Wikipédia).",
+        "1968: Lançamento da missão Apollo 8, levando a primeira tripulação humana em trajetória lunar (Wikipédia)."
+      ],
+      "aniversariantes": {
+        "CE": [
+          "Ararendá"
+        ]
+      },
+      "ceara": [
+        {
+          "titulo": "Clima",
+          "texto": "O verão começa nesta segunda (21) e especialistas alertam que 2026 pode fechar como o ano mais quente da história, reforçando cuidados no Ceará.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Sergipe",
+          "texto": "Carro blindado da prefeita de Aracaju, Emília Corrêa, é alvo de disparos após desfile natalino; ninguém ficou ferido.",
+          "fonte": "G1 Sergipe"
+        },
+        {
+          "titulo": "Agenda em Fortaleza",
+          "texto": "Capital entra na semana do Natal com atrações gratuitas, incluindo o Coral da Luz na Praça do Ferreira e a Cantata de Natal da Unifor.",
+          "fonte": "Agitando Fortaleza"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Itamaraty",
+          "texto": "Presidente Lula confirma o diplomata Audo Faleiro como novo chanceler do Brasil para o quarto mandato.",
+          "fonte": "Opera Mundi"
+        },
+        {
+          "titulo": "Ministérios",
+          "texto": "Em transmissão ao vivo neste domingo (20), Lula anuncia nomes da nova equipe ministerial e promete divulgar os demais a partir de hoje.",
+          "fonte": "Agência Brasil"
+        },
+        {
+          "titulo": "Indulto e Posse",
+          "texto": "Lula deve manter restrições no indulto de Natal para condenados do 8/1 e facções; Janja anunciou atrações do festival da posse.",
+          "fonte": "Folha de S.Paulo"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Segurança Bancária",
+          "texto": "Banco Central estabelece novos limites para movimentação de dinheiro fora do horário comercial.",
+          "fonte": "Globo"
+        },
+        {
+          "titulo": "Dividendos",
+          "texto": "Petrobras paga dividendos e JCP referentes à posição de agosto, em cerca de R$ 0,67 brutos por ação.",
+          "fonte": "Exame"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Navio pega fogo no porto de Ras Isa, no Iêmen — controlado pelos houthis — após relatos de bombardeio da coalizão liderada pela Arábia Saudita.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "Tecnologia",
+          "texto": "China ameaça adotar medidas contundentes contra os EUA após o Senado americano endurecer restrições a chips de IA.",
+          "fonte": "TV Sim Brasil"
+        },
+        {
+          "titulo": "Jordânia",
+          "texto": "Governo executa nove condenados por terrorismo, incluindo três autores do ataque a um funeral em igreja cristã na cidade de Karak.",
+          "fonte": "G1 Mundo"
+        },
+        {
+          "titulo": "Israel",
+          "texto": "Governo de Gadi Eisenkot responsabiliza a oposição pela violência registrada durante manifestações convocadas por Benjamin Netanyahu.",
+          "fonte": "Deutsche Welle"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol Cearense",
+          "texto": "Fortaleza oficializa Marcelo Sant'Ana como novo Executivo de Futebol da SAF, após encaminhar a renovação de Juan Pablo Vojvoda até 2028.",
+          "fonte": "Fortaleza EC"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Começa a temporada natalina da Iceland — Terra de Gelo em Fortaleza, com mais de 30 toneladas em esculturas interativas a -15°C.",
+          "fonte": "Sympla"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "Novo episódio do Mundo Super destaca o avanço dos aviões elétricos e o debate científico sobre o futuro do Índice de Massa Corporal (IMC).",
+          "fonte": "Superinteressante"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "Em 1582, para corrigir o calendário juliano, o papa Gregório XIII suprimiu dez dias de outubro — após o dia 4, saltou direto para o dia 15.",
+          "fonte": "Guia dos Curiosos"
+        }
+      ]
+    },
+    "reflexao": "Comece a semana pelo que realmente importa: um passo firme e tranquilo pela manhã vale mais do que correr o dia inteiro sem direção."
+  },
+  {
+    "id": "2026-12-20",
+    "data": "Domingo, 20 de Dezembro de 2026",
+    "dataCurta": "20/12/2026",
+    "meta": "354º dia do ano • Faltam 5 dias para o Natal • Faltam 11 dias para acabar o ano",
+    "clima": "31°C (Mín 27°C / Máx 31°C • Chuva 25%)",
+    "dolar": "R$ 5,659",
+    "euro": "R$ 6,046",
+    "frase": {
+      "texto": "A felicidade não é algo pronto. Ela vem das suas próprias ações.",
+      "autor": "Dalai Lama"
+    },
+    "secoes": {
+      "hojeEDia": [
+        "Dia Internacional da Solidariedade Humana (Wikipédia)",
+        "Dia do Mecânico — Brasil (Wikipédia)",
+        "Dia de São Domingos de Silos (Wikipédia)",
+        "Dia de São Filógono de Antioquia (Wikipédia)"
+      ],
+      "eventosHistoricos": [
+        "1971: Fundação da organização internacional de ajuda humanitária Médicos sem Fronteiras, em Paris (Wikipédia).",
+        "1979: O pluripartidarismo retorna à legalidade no Brasil (Wikipédia)."
+      ],
+      "aniversariantes": {
+        "CE": [
+          "Ibiapina",
+          "Jaguaribe",
+          "Pacoti",
+          "Saboeiro"
+        ],
+        "MS": [
+          "Dourados"
+        ],
+        "PE": [
+          "Chã Grande",
+          "Feira Nova",
+          "Passira",
+          "Trindade",
+          "Tupanatinga"
+        ]
+      },
+      "ceara": [
+        {
+          "titulo": "Tecnologia",
+          "texto": "Novas regras dos EUA para exportação de chips de IA podem atrasar as obras do data center do TikTok em Caucaia, na Região Metropolitana de Fortaleza.",
+          "fonte": "G1 Ceará"
+        },
+        {
+          "titulo": "Educação e Clima",
+          "texto": "Calor extremo e salas sem ventilação adequada afetam saúde e rendimento em escolas de Caucaia, motivando recomendação do Ministério Público.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Meio Ambiente",
+          "texto": "Manchas de óleo atingiram 11 praias de Pernambuco, Rio Grande do Norte e Paraíba, levando autoridades a orientar que banhistas evitem o mar.",
+          "fonte": "Correio do Povo-AL"
+        }
+      ],
+      "brasil": [
+        {
+          "titulo": "Congresso",
+          "texto": "Parlamentares estendem os trabalhos para tentar votar o marco regulatório da inteligência artificial antes do recesso.",
+          "fonte": "UOL"
+        },
+        {
+          "titulo": "Eleições e Economia",
+          "texto": "Fernando Haddad não descarta candidatura presidencial em 2030, exalta legado econômico e alerta para risco de recessão técnica no início de 2027.",
+          "fonte": "Folha de S.Paulo"
+        },
+        {
+          "titulo": "Meio Ambiente",
+          "texto": "Governo federal prevê declarar crise hídrica em quatro rios da Amazônia até fevereiro devido aos impactos prolongados do El Niño.",
+          "fonte": "ICL Notícias"
+        }
+      ],
+      "economia": [
+        {
+          "titulo": "Reforma Tributária",
+          "texto": "Ministério da Fazenda acolhe pedido de entidades empresariais e tenta acordo no STF para adiar o início dos novos impostos para março de 2027.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Telecomunicações",
+          "texto": "BNDES receberá até R$ 213 milhões de fundo público do setor para financiar projetos de conectividade no país.",
+          "fonte": "UOL"
+        }
+      ],
+      "mundo": [
+        {
+          "titulo": "Europa",
+          "texto": "Autoridades dos EUA suspeitam de envolvimento da inteligência militar russa nas explosões ocorridas em uma fábrica de explosivos na Sérvia.",
+          "fonte": "The New York Times"
+        },
+        {
+          "titulo": "Oriente Médio",
+          "texto": "Teerã alerta Washington para riscos maiores às tropas americanas caso os combates sejam retomados no conflito envolvendo o Irã.",
+          "fonte": "Al Jazeera"
+        },
+        {
+          "titulo": "América Latina",
+          "texto": "Tribunal chileno suspende operações de mineradora após vazamento de rejeitos metálicos em afluente do rio Mapocho, em Santiago.",
+          "fonte": "Opera Mundi"
+        },
+        {
+          "titulo": "França",
+          "texto": "Protestos contra o custo de vida mobilizam 70 mil policiais em todo o país e terminam com 662 pessoas presas.",
+          "fonte": "Jovem Pan"
+        }
+      ],
+      "esportesCultura": [
+        {
+          "titulo": "Futebol Cearense",
+          "texto": "Fortaleza acerta a renovação do técnico Juan Pablo Vojvoda até o fim de 2028; no Ceará, João Paulo Silva assinou carta-renúncia da presidência.",
+          "fonte": "Diário do Nordeste"
+        },
+        {
+          "titulo": "Cultura",
+          "texto": "Waldonys encerra a programação gratuita do Ceará Natal de Luz na Praça Portugal, em Fortaleza, ao lado da árvore de redes de 36 metros.",
+          "fonte": "Portal Terra da Luz"
+        }
+      ],
+      "curiosidades": [
+        {
+          "titulo": "Atual",
+          "texto": "Novos estudos geofísicos sugerem que o complexo funerário de Tutancâmon pode ser bem maior do que se pensava, reabrindo a busca pelo túmulo de Nefertiti.",
+          "fonte": "National Geographic"
+        },
+        {
+          "titulo": "Antiga",
+          "texto": "Descoberto em 1781 por William Herschel, o planeta Urano foi batizado originalmente de Georgium Sidus, em homenagem ao rei Jorge III da Inglaterra.",
+          "fonte": "Guia dos Curiosos"
+        }
+      ]
+    },
+    "reflexao": "O domingo é o lembrete de que a vida não é apenas uma lista de tarefas. Desacelere o passo, recarregue o ânimo e deixe espaço para o que realmente faz bem."
+  }
+]
+</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const todos = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const commons = (arquivo, largura = 1280) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(arquivo) + "?width=" + largura;
+const pagina = arquivo => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(arquivo);
+
+/* Fotos fixas de cada editoria. Uma edição pode trazer as suas em "fotos":
+   {"ceara": {"src": "fotos/minha-foto.jpg", "alt": "...", "legenda": "...", "autor": "..."}} */
+const FOTOS = {
+  boasNoticias: {arquivo: "Gray-breasted Parakeet, Ceará, Brazil.jpg", alt: "Periquito-cara-suja pousado em um galho", legenda: "Periquito-cara-suja, ave do Ceará", autor: "Michael Hurben", licenca: "CC BY-SA 4.0", termo: "https://creativecommons.org/licenses/by-sa/4.0"},
+  ceara: {arquivo: "Enseada do Mucuripe (3272948860).jpg", alt: "Jangada e barcos coloridos no mar do Mucuripe", legenda: "Enseada do Mucuripe, em Fortaleza", autor: "Otávio Nogueira", licenca: "CC BY 2.0", termo: "https://creativecommons.org/licenses/by/2.0"},
+  brasil: {arquivo: "Brazilian National Congress.jpg", alt: "Prédio do Congresso Nacional sob nuvens de chuva", legenda: "Congresso Nacional, em Brasília", autor: "Eurico Zimbres", licenca: "CC BY-SA 2.5", termo: "https://creativecommons.org/licenses/by-sa/2.5"},
+  mundo: {arquivo: "United Nations Flags - cropped.jpg", alt: "Alameda com bandeiras de vários países", legenda: "Sede da ONU em Genebra, na Suíça", autor: "Tom Page", licenca: "CC BY-SA 2.0", termo: "https://creativecommons.org/licenses/by-sa/2.0"},
+  economia: {arquivo: "Brazilian real coins in a hand over a mosaic café table, São Paulo.jpg", alt: "Mão aberta com três moedas de real", legenda: "Moedas de real", autor: "Wilfredo Rodríguez", licenca: "CC0", termo: "https://creativecommons.org/publicdomain/zero/1.0/"},
+  esportesCultura: {arquivo: "Fortaleza Arena.jpg", alt: "Vista aérea da Arena Castelão", legenda: "Arena Castelão, em Fortaleza", autor: "Fábio Lima/Portal da Copa", licenca: "CC BY 3.0 BR", termo: "https://creativecommons.org/licenses/by/3.0/br/"},
+  curiosidades: {arquivo: "FullMoon2010.jpg", alt: "Lua cheia no céu escuro", legenda: "Lua cheia", autor: "Gregory H. Revera", licenca: "CC BY-SA 3.0", termo: "https://creativecommons.org/licenses/by-sa/3.0"}
+};
+
+/* ---------- Dados ---------- */
+const CHAVE = "giro_mundo_v2", CHAVE_ANTIGA = "giro_mundo_arquivo_v1";
+const ler = (chave, vazio) => { try { return JSON.parse(localStorage.getItem(chave)) ?? vazio; } catch { return vazio; } };
+const gravar = (chave, valor) => { try { localStorage.setItem(chave, JSON.stringify(valor)); return true; } catch { return false; } };
+const lerPagina = id => { try { return JSON.parse($(id).textContent); } catch { return null; } };
+
+const site = lerPagina("dados-site") || {};
+const gerado = Date.parse($("dados-embutidos").dataset.gerado) || 0;
+let local = Object.assign({edicoes: {}, excluidas: {}}, ler(CHAVE, {}));
+let edicoes = [], atual = 0;
+
+function normalizar(e) {
+  if (!e || typeof e !== "object" || !e.data) return null;
+  e = JSON.parse(JSON.stringify(e));
+  e.id = e.id || String(e.data).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  e.dataCurta = e.dataCurta || e.data;
+  e.frase = e.frase || {};
+  e.secoes = e.secoes || {};
+  return e;
+}
+
+function carregar() {
+  const mapa = new Map();
+  const por = (lista, trocar) => (Array.isArray(lista) ? lista : []).map(normalizar).filter(Boolean)
+    .forEach(e => { if (trocar || !mapa.has(e.id)) mapa.set(e.id, e); });
+  por(lerPagina("dados-embutidos"));
+  /* edicoes.js traz edições que faltam na página, e só troca as que já existem se for mais novo */
+  const jsNovo = (Date.parse(window.EDICOES_GERADO) || 0) > gerado;
+  por(window.EDICOES_ARQUIVO, jsNovo);
+  por([window.EDICAO_HOJE], jsNovo);
+  por(ler(CHAVE_ANTIGA, []));
+  /* O que foi salvo ou excluído neste navegador só vale se for mais novo que a página publicada */
+  for (const {edicao, em} of Object.values(local.edicoes)) if (em > gerado || !mapa.has(edicao.id)) por([edicao], true);
+  for (const [id, em] of Object.entries(local.excluidas)) if (em > gerado) mapa.delete(id);
+  edicoes = [...mapa.values()].sort((a, b) => b.id.localeCompare(a.id));
+}
+
+/* ---------- Página ---------- */
+const NOMES = {boasNoticias: "Boas notícias", ceara: "Ceará e Nordeste", brasil: "Brasil e política", mundo: "Mundo e geopolítica", economia: "Economia rápida", esportesCultura: "Esportes e cultura", curiosidades: "Curiosidades"};
+
+function creditoDe(f) {
+  const quem = f.arquivo ? `<a href="${esc(pagina(f.arquivo))}">${esc(f.autor)}</a>, <a href="${esc(f.termo)}">${esc(f.licenca)}</a>` : esc(f.autor);
+  return `${esc(f.legenda)}. Foto: ${quem}`;
+}
+
+function mostrar() {
+  const e = edicoes[atual];
+  if (!e) return;
+  const s = e.secoes;
+  const quando = String(e.data).replace(/ de ([A-ZÇ])/g, (_, l) => " de " + l.toLowerCase());
+  $("capa-data").textContent = quando;
+  $("data").textContent = quando;
+  $("meta").textContent = e.meta || "";
+  $("clima").textContent = e.clima || "Sem informação";
+  $("dolar").textContent = e.dolar || "Sem cotação";
+  $("euro").textContent = e.euro || "Sem cotação";
+  $("antiga").hidden = atual === 0;
+
+  for (const ul of todos("[data-lista]")) {
+    ul.innerHTML = (s[ul.dataset.lista] || []).map(n =>
+      `<li><h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><span class="fonte">Fonte: ${esc(n.fonte)}</span></li>`).join("");
+  }
+  for (const fig of todos("[data-foto]")) {
+    const f = (e.fotos || {})[fig.dataset.foto] || FOTOS[fig.dataset.foto];
+    const src = f.src || commons(f.arquivo);
+    if (fig.dataset.src === src) continue;
+    fig.dataset.src = src;
+    fig.innerHTML = `<img src="${esc(src)}" alt="${esc(f.alt)}" loading="lazy"><figcaption class="credito">${creditoDe(f)}</figcaption>`;
+    fig.firstChild.addEventListener("error", ev => ev.target.remove());
+  }
+  for (const el of todos("[data-fonte]")) {
+    const f = (e.fontes || {})[el.dataset.fonte];
+    el.hidden = !f;
+    el.textContent = f ? "Fonte: " + f : "";
+  }
+  const temBoas = (s.boasNoticias || []).length > 0;
+  $("boas").hidden = !temBoas;
+  todos('[data-sec="boasNoticias"]').forEach(a => a.hidden = !temBoas);
+
+  const itens = l => (l || []).map(t => {
+    const m = String(t).replace(/\s*\(Wikipédia\)\.?$/, "").match(/^(\d{3,4}):\s*(.*)$/);
+    return m ? `<li><b>${m[1]}</b>${esc(m[2])}</li>` : `<li>${esc(String(t).replace(/\s*\(Wikipédia\)\.?$/, ""))}</li>`;
+  }).join("");
+  $("hoje").innerHTML = itens(s.hojeEDia);
+  $("historia").innerHTML = itens(s.eventosHistoricos);
+  const cid = s.aniversariantes || {};
+  $("cidades").innerHTML = Object.keys(cid).sort().map(uf => `<li><b>${esc(uf)}</b>${esc(cid[uf].join(", "))}</li>`).join("") || "<li>Nenhum hoje, pelos critérios do jornal.</li>";
+
+  $("frase").hidden = !e.frase.texto;
+  $("frase").querySelector("blockquote").textContent = e.frase.texto ? `“${e.frase.texto}”` : "";
+  $("frase").querySelector("cite").textContent = e.frase.autor || "";
+  $("reflexao").hidden = !e.reflexao;
+  $("reflexao").querySelector("p").textContent = e.reflexao || "";
+
+  $("escolher").innerHTML = edicoes.map((x, i) => `<option value="${i}"${i === atual ? " selected" : ""}>${esc(x.data)}</option>`).join("");
+  $("lista-arquivo").innerHTML = edicoes.map((x, i) => {
+    const m = [...(x.secoes.boasNoticias || []), ...(x.secoes.ceara || []), ...(x.secoes.brasil || [])][0];
+    return `<li><button type="button" data-ir="${i}" aria-current="${i === atual}">${esc(x.dataCurta)}<span>${esc(m ? m.texto : x.meta)}</span></button></li>`;
+  }).join("");
+  $("salvas").innerHTML = edicoes.map((x, i) => `<div class="item"><span>${esc(x.data)}</span><button class="leve" type="button" data-excluir="${i}">Excluir</button></div>`).join("");
+}
+
+function ir(i) {
+  if (!edicoes[i]) return;
+  atual = i;
+  mostrar();
+  $("edicao").scrollIntoView();
+}
+
+function ligarLinks() {
+  for (const a of todos("[data-link]")) {
+    const url = site[a.dataset.link] || "";
+    a.hidden = !/^https:\/\//.test(url);
+    if (!a.hidden) a.href = url;
+  }
+}
+
+function buscar(termo) {
+  const plano = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const q = plano(termo.trim()), caixa = $("achados");
+  caixa.hidden = q.length < 2;
+  if (caixa.hidden) return;
+  const achados = [];
+  edicoes.forEach((e, i) => Object.keys(NOMES).forEach(sec => (e.secoes[sec] || []).forEach(n => {
+    if (plano(`${n.titulo} ${n.texto} ${n.fonte}`).includes(q)) achados.push({i, e, sec, n});
+  })));
+  caixa.innerHTML = `<p>${achados.length ? achados.length + (achados.length === 1 ? " notícia encontrada" : " notícias encontradas") : "Nenhuma notícia com esse termo"}</p>` +
+    achados.slice(0, 30).map(a => `<button type="button" data-ir="${a.i}"><strong>${esc(a.e.dataCurta)}, ${esc(NOMES[a.sec])}</strong>${esc(a.n.titulo)}: ${esc(a.n.texto)}</button>`).join("");
+}
+
+/* ---------- Texto para o WhatsApp ---------- */
+function textoWhatsApp() {
+  const e = edicoes[atual], s = e.secoes, cid = s.aniversariantes || {}, F = e.fontes || {};
+  const f = k => F[k] ? ` (${F[k]})` : "";
+  const nots = l => (l || []).map(n => `*${n.titulo}:* ${n.texto.replace(/\.$/, "")} (${n.fonte}).`).join("\n");
+  const bloco = (titulo, corpo) => corpo ? `${titulo}\n${corpo}\n\n` : "";
+  return `🌎 *GIRO MUNDO — INFORMATIVO DIÁRIO* 🗞️\n📅 ${e.data}\n⏳ ${e.meta || ""}\n🌦️ Fortaleza/CE: ${e.clima || ""}${f("clima")}\n` +
+    (e.frase.texto ? `💭 *Frase do dia:* "${e.frase.texto}" — ${e.frase.autor}\n` : "") + "\n" +
+    bloco("🗓️ *HOJE É DIA*" + f("hojeEDia"), (s.hojeEDia || []).join("\n")) +
+    bloco("📜 *EVENTOS HISTÓRICOS*" + f("eventosHistoricos"), (s.eventosHistoricos || []).map(t => t.replace(/^(\d{3,4}):/, "*$1:*")).join("\n")) +
+    bloco("🎉 *MUNICÍPIOS ANIVERSARIANTES*" + f("aniversariantes"), Object.keys(cid).sort().map(uf => `${uf}: ${cid[uf].join(", ")}`).join("\n")) +
+    bloco("💛 *BOAS NOTÍCIAS*", nots(s.boasNoticias)) +
+    bloco("☀️ *CEARÁ & NORDESTE*", nots(s.ceara)) +
+    bloco("🇧🇷 *BRASIL & POLÍTICA*", nots(s.brasil)) +
+    bloco("💰 *ECONOMIA RÁPIDA*", `*Dólar:* ${e.dolar || "sem cotação"}${f("dolar")}\n*Euro:* ${e.euro || "sem cotação"}${f("euro")}\n${nots(s.economia)}`) +
+    bloco("🌍 *MUNDO E GEOPOLÍTICA*", nots(s.mundo)) +
+    bloco("⚽ *ESPORTES & CULTURA*", nots(s.esportesCultura)) +
+    bloco("🧠🗣️ *CURIOSIDADES*", nots(s.curiosidades)) +
+    (e.reflexao ? `✨ *Reflexão do dia:* ${e.reflexao}\n\n` : "") +
+    `---\n🌎 *Giro Mundo — Informar bem, em poucos minutos.*\n📤 *Gostou? Encaminhe para um amigo.*` +
+    (site.telegram ? `\n📲 *Receba todo dia cedo no Telegram:* ${site.telegram}` : "") +
+    (site.instagram ? `\n📷 *Siga no Instagram:* ${site.instagram}` : "") +
+    (site.whatsapp ? `\n💬 *Canal no WhatsApp:* ${site.whatsapp}` : "");
+}
+
+/* Lê a edição diária no formato do WhatsApp e devolve a edição do site */
+function lerTexto(txt) {
+  const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const SECOES = [[/BOAS NOTÍCIAS/, "boasNoticias"], [/CEARÁ/, "ceara"], [/BRASIL/, "brasil"], [/ECONOMIA/, "economia"], [/MUNDO E GEO/, "mundo"], [/ESPORTES/, "esportesCultura"], [/CURIOSIDADES/, "curiosidades"], [/HOJE É DIA/, "hojeEDia"], [/EVENTOS HIST/, "eventosHistoricos"], [/MUNICÍPIOS/, "aniversariantes"]];
+  const e = {frase: {}, fontes: {}, secoes: {aniversariantes: {}}};
+  const limpa = t => t.replace(/[*_]/g, "").trim();
+  let sec = "", fecho = "";
+  for (const crua of txt.split(/\r?\n/)) {
+    const l = crua.trim(), t = limpa(l);
+    if (!t || /^```/.test(t)) continue;
+    if (/^-{3,}$/.test(t)) break;
+    let m;
+    if (/GIRO MUNDO\s*[—–-]\s*INFORMATIVO/.test(t)) continue;
+    if (l.startsWith("📅")) {
+      e.data = t.replace(/^📅\s*/, "");
+      m = e.data.match(/(\d{1,2})º? de (\p{L}+) de (\d{4})/u);
+      const mes = m ? MESES.indexOf(m[2].toLowerCase()) + 1 : 0;
+      if (mes) { const d = m[1].padStart(2, "0"), n = String(mes).padStart(2, "0"); e.id = `${m[3]}-${n}-${d}`; e.dataCurta = `${d}/${n}/${m[3]}`; }
+      continue;
+    }
+    if (l.startsWith("⏳")) { e.meta = t.replace(/^⏳\s*/, "").split("|").map(x => x.replace(/^[^\p{L}\d]+/u, "").trim()).join(" • "); continue; }
+    if ((m = t.match(/Fortaleza[^:]*:\s*(.*)$/)) && !sec) { const [, corpo, fonte] = m[1].match(/^(.*?)\s*(?:\(([^()]*)\))?\.?$/); e.clima = corpo; if (fonte) e.fontes.clima = fonte; continue; }
+    if (l.startsWith("💭")) { m = t.match(/["“](.+)["”]\s*[—–-]\s*(.+)$/); if (m) e.frase = {texto: m[1], autor: m[2]}; continue; }
+    if (l.startsWith("✨")) { e.reflexao = t.replace(/^✨\s*Reflexão do Dia:\s*/i, ""); continue; }
+    const cab = t.replace(/\([^)]*\)/g, ""), eh = cab === cab.toUpperCase() && SECOES.find(([r]) => r.test(cab));
+    if (eh) {
+      sec = eh[1];
+      m = t.match(/\(([^()]+)\)/);
+      if (m && /^(hojeEDia|eventosHist|aniversar)/.test(sec)) e.fontes[sec] = m[1];
+      fecho = m && sec === "economia" ? m[1] : fecho;
+      continue;
+    }
+    if (!sec) continue;
+    if (sec === "hojeEDia") { (e.secoes[sec] ||= []).push(t.replace(/^[^\p{L}\d]+/u, "")); continue; }
+    if (sec === "eventosHistoricos") { (e.secoes[sec] ||= []).push(t.replace(/^[•-]\s*/, "")); continue; }
+    if (sec === "aniversariantes") { m = t.replace(/^[•-]\s*/, "").match(/^([A-Z]{2}):\s*(.+)$/); if (m) e.secoes[sec][m[1]] = m[2].replace(/\.$/, "").split(/,\s*/); continue; }
+    m = t.replace(/^[•-]\s*/, "").match(/^([^:]{1,60}):\s*(.+?)\s*\(([^()]+)\)\.?$/);
+    if (!m) continue;
+    const n = {titulo: m[1], texto: /[.!?…]$/.test(m[2]) ? m[2] : m[2] + ".", fonte: m[3]};
+    if (sec === "economia" && /^(dólar|euro)/i.test(n.titulo)) {
+      const v = n.texto.match(/R\$\s?[\d.]+,\d+/);
+      const moeda = /^d/i.test(n.titulo) ? "dolar" : "euro";
+      if (v) { e[moeda] = v[0] + (/PTAX/.test(n.texto) ? " (PTAX)" : ""); e.fontes[moeda] = n.fonte + (fecho ? ", " + fecho : ""); }
+      continue;
+    }
+    (e.secoes[sec] ||= []).push(n);
+  }
+  return e;
+}
+
+function lerEntrada(txt) {
+  const t = txt.trim();
+  if (/^(window\.\w+\s*=\s*)?[{[]/i.test(t)) return JSON.parse(t.replace(/^window\.\w+\s*=\s*/i, "").replace(/;\s*$/, ""));
+  return lerTexto(t);
+}
+
+/* ---------- Editor ---------- */
+function avisar(msg) {
+  $("aviso").textContent = msg;
+  $("aviso").hidden = false;
+  clearTimeout(avisar.t);
+  avisar.t = setTimeout(() => $("aviso").hidden = true, 4500);
+}
+
+function salvarNova() {
+  let e;
+  try { e = normalizar(lerEntrada($("nova").value)); } catch { e = null; }
+  const n = e ? Object.keys(NOMES).reduce((a, k) => a + (e.secoes[k] || []).length, 0) : 0;
+  if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.id) || !n) return avisar("Não consegui ler a edição. Confira se colou o texto inteiro, com a data.");
+  local.edicoes[e.id] = {edicao: e, em: Date.now()};
+  delete local.excluidas[e.id];
+  const ok = gravar(CHAVE, local);
+  carregar();
+  if (!edicoes.some(x => x.id === e.id)) edicoes = [e, ...edicoes].sort((a, b) => b.id.localeCompare(a.id));
+  atual = edicoes.findIndex(x => x.id === e.id);
+  $("nova").value = "";
+  mostrar();
+  avisar(`Edição salva, com ${n} notícias.` + (ok ? " Agora baixe o index.html." : " Baixe o index.html antes de fechar."));
+}
+
+function baixar(nome, texto, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], {type: tipo + ";charset=utf-8"}));
+  a.download = nome;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* Monta a página para publicar: a mesma, sem as marcas deste navegador e com as edições atuais */
+function paginaParaPublicar() {
+  const c = document.documentElement.cloneNode(true), q = s => c.querySelector(s);
+  c.classList.remove("escuro");
+  c.removeAttribute("style");
+  if (!c.className) c.removeAttribute("class");
+  q("#editor").removeAttribute("open");
+  q("#aviso").hidden = true;
+  q("#aviso").textContent = "";
+  q("#tema").textContent = "Modo escuro";
+  c.querySelectorAll("[data-lista],#hoje,#historia,#cidades,#escolher,#lista-arquivo,#salvas,#achados,#creditos").forEach(x => x.innerHTML = "");
+  c.querySelectorAll("[data-foto]").forEach(x => { x.innerHTML = ""; delete x.dataset.src; });
+  q("#achados").hidden = true;
+  const seguro = v => JSON.stringify(v, null, 2).replace(/</g, "\\u003c");
+  q("#dados-site").textContent = seguro(site);
+  q("#dados-embutidos").textContent = "\n" + seguro(edicoes) + "\n";
+  q("#dados-embutidos").dataset.gerado = new Date().toISOString();
+  return "<!DOCTYPE html>\n" + c.outerHTML + "\n";
+}
+
+const abrirEditor = () => { if (location.hash === "#editor" && !$("editor").open) { $("link-wa").value = site.whatsapp || ""; $("editor").showModal(); } };
+
+/* ---------- Ligações ---------- */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-ir],[data-excluir]");
+  if (!b) return;
+  if (b.dataset.ir) { $("achados").hidden = true; $("busca").value = ""; return ir(+b.dataset.ir); }
+  if (edicoes.length < 2) return avisar("O site precisa de pelo menos uma edição.");
+  const e = edicoes[+b.dataset.excluir];
+  if (!confirm(`Excluir a edição de ${e.data}?`)) return;
+  delete local.edicoes[e.id];
+  local.excluidas[e.id] = Date.now();
+  gravar(CHAVE, local);
+  carregar();
+  atual = 0;
+  mostrar();
+});
+$("escolher").addEventListener("change", ev => ir(+ev.target.value));
+$("voltar").addEventListener("click", () => ir(0));
+$("busca").addEventListener("input", ev => buscar(ev.target.value));
+const copiar = () => navigator.clipboard.writeText(textoWhatsApp()).then(() => avisar("Edição copiada. É só colar no WhatsApp."), () => avisar("O navegador não deixou copiar."));
+$("copiar").addEventListener("click", copiar);
+$("compartilhar").addEventListener("click", () => navigator.share ? navigator.share({title: "Giro Mundo", text: textoWhatsApp()}).catch(() => {}) : copiar());
+let letra = 1;
+const mudarLetra = d => { letra = Math.min(1.4, Math.max(.85, letra + d)); document.documentElement.style.setProperty("--letra", letra.toFixed(2)); };
+$("menor").addEventListener("click", () => mudarLetra(-.08));
+$("maior").addEventListener("click", () => mudarLetra(.08));
+const pintar = escuro => { document.documentElement.classList.toggle("escuro", escuro); $("tema").textContent = escuro ? "Modo claro" : "Modo escuro"; };
+$("tema").addEventListener("click", () => { const v = !document.documentElement.classList.contains("escuro"); pintar(v); gravar("giro_mundo_escuro", v); });
+$("salvar").addEventListener("click", salvarNova);
+$("baixar").addEventListener("click", () => baixar("index.html", paginaParaPublicar(), "text/html"));
+$("baixar-js").addEventListener("click", () => baixar("edicoes.js", "window.EDICOES_GERADO = \"" + new Date().toISOString() + "\";\nwindow.EDICOES_ARQUIVO = " + JSON.stringify(edicoes, null, 2) + ";\n", "application/javascript"));
+$("link-wa").addEventListener("change", ev => {
+  const v = ev.target.value.trim();
+  if (v && !/^https:\/\//.test(v)) return avisar("O link precisa começar com https://");
+  site.whatsapp = v;
+  ligarLinks();
+  avisar("Link anotado. Baixe o index.html para levar ao site.");
+});
+$("fechar").addEventListener("click", () => $("editor").close());
+$("editor").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+addEventListener("hashchange", abrirEditor);
+
+$("creditos").innerHTML = `<li>A Terra vista da Lua: <a href="${pagina("NASA-Apollo8-Dec24-Earthrise.jpg")}">Bill Anders/NASA</a>, domínio público</li>` +
+  Object.values(FOTOS).map(f => `<li>${creditoDe(f)}</li>`).join("");
+pintar(ler("giro_mundo_escuro", false) === true);
+ligarLinks();
+carregar();
+mostrar();
+abrirEditor();
+}
+</script>
+</body>
+</html>
